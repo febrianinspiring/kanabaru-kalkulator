@@ -1177,14 +1177,21 @@
       background: #0A1D36;
     }
 
+    .profit-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .profit-label {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-slate);
-      margin-bottom: 4px;
     }
 
     .pnl-card--website .profit-label {
@@ -1192,11 +1199,13 @@
     }
 
     .profit-value {
-      font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--text-ink);
+      text-align: right;
+      margin-left: auto;
     }
 
     .pnl-card--website .profit-value {
@@ -1593,7 +1602,7 @@
               <i class="diamond-dot diamond-dot--blue"></i>
               <i class="diamond-dot diamond-dot--aqua"></i>
             </span>
-            Simulasi Laba Rugi · Versi 2.2
+            Simulasi Laba Rugi · Versi 2.3
           </div>
           <h1>Kalau jualan di <span class="accent">Shopee vs Website sendiri</span>, lebih besar mana profitnya?</h1>
           <p class="hero-lead">
@@ -1931,15 +1940,17 @@
               <div class="pnl-group-heading">Biaya Kanal &amp; Operasional Shopee</div>
               <div id="mpCostRows"></div>
 
+              <div class="pnl-spacer"></div>
               <div class="pnl-total-cost">
                 <span>Total Biaya Shopee &amp; Ops (<span id="mpTotalCostPct" class="tabular">25,8%</span>)</span>
                 <span class="val-cost tabular" id="mpTotalCost">−Rp38.750.000</span>
               </div>
-              <div class="pnl-spacer"></div>
             </div>
             <div class="pnl-footer">
-              <div class="profit-label">Profit Bersih / Bulan</div>
-              <div class="profit-value tabular" id="mpNetProfit">Rp36.250.000</div>
+              <div class="profit-main-row">
+                <div class="profit-label">Profit Bersih / Bulan</div>
+                <div class="profit-value tabular" id="mpNetProfit">Rp36.250.000</div>
+              </div>
               <div class="profit-meta">
                 <span>Setara <strong id="mpNetYear" class="tabular">Rp435.000.000</strong>/tahun</span>
                 <span class="margin-pill tabular" id="mpMargin">Margin 24,2%</span>
@@ -1974,15 +1985,17 @@
               <div class="pnl-group-heading">Biaya Kanal &amp; Operasional Website</div>
               <div id="webCostRows"></div>
 
+              <div class="pnl-spacer"></div>
               <div class="pnl-total-cost">
                 <span>Total Biaya Website &amp; Ops (<span id="webTotalCostPct" class="tabular">3,2%</span>)</span>
                 <span class="val-cost tabular" id="webTotalCost">−Rp4.750.000</span>
               </div>
-              <div class="pnl-spacer"></div>
             </div>
             <div class="pnl-footer">
-              <div class="profit-label">Profit Bersih / Bulan</div>
-              <div class="profit-value tabular" id="webNetProfit">Rp70.250.000</div>
+              <div class="profit-main-row">
+                <div class="profit-label">Profit Bersih / Bulan</div>
+                <div class="profit-value tabular" id="webNetProfit">Rp70.250.000</div>
+              </div>
               <div class="profit-meta">
                 <span>Setara <strong id="webNetYear" class="tabular">Rp843.000.000</strong>/tahun</span>
                 <span class="margin-pill tabular" id="webMargin">Margin 46,8%</span>
