@@ -1696,11 +1696,11 @@
             </div>
           </div>
 
-          <!-- Accordion: Program Shopee & Biaya Operasional Tambahan -->
-          <div class="accordion-block" id="accAdvanced">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panelAdvanced">
-              <span class="accordion-title">Atur program Shopee, iklan &amp; biaya operasional lainnya</span>
-              <span class="accordion-summary" id="advSummary">Gratis Ongkir · Promo XTRA · PG 2,5%</span>
+          <!-- Accordion 1: Program opsional Shopee -->
+          <div class="accordion-block" id="accPrograms">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panelPrograms">
+              <span class="accordion-title" style="color: var(--text-ink);">Program opsional Shopee</span>
+              <span class="accordion-summary" id="programSummary">Gratis Ongkir · Promo XTRA</span>
               <span class="accordion-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1708,97 +1708,169 @@
                 </svg>
               </span>
             </button>
-            <div class="accordion-panel" id="panelAdvanced">
-              <div class="advanced-grid">
-                <!-- Left: Shopee programs -->
-                <div class="adv-box">
-                  <div class="adv-box-title">Program Opsional Shopee</div>
-                  <label class="option-check is-checked" id="wrapGratisOngkir">
-                    <input type="checkbox" id="optGratisOngkir" checked />
-                    <div>
-                      <strong>Gratis Ongkir XTRA</strong>
-                      <span>1,5%–11% sesuai kategori. Bisa digabung promo lain.</span>
-                    </div>
-                  </label>
-                  <label class="option-check" id="wrapLiveXtra">
-                    <input type="checkbox" id="optLiveXtra" />
-                    <div>
-                      <strong>Shopee Live XTRA</strong>
-                      <span>3% (atau 2% jika ikut Promo XTRA), maks. Rp20 rb/produk.</span>
-                    </div>
-                  </label>
-                  <span style="font-size: 11.5px; font-weight: 600; color: var(--text-slate); display: block; margin-top: 10px;">Promo XTRA (pilih salah satu)</span>
-                  <div class="promo-radio-grid" role="radiogroup" aria-label="Pilih Promo XTRA">
-                    <label class="promo-radio" data-promo="none">
-                      <input type="radio" name="promoXtra" value="none" />
-                      <span class="promo-radio-head"><i class="radio-dot"></i> Tidak</span>
-                      <small>0%</small>
-                    </label>
-                    <label class="promo-radio is-selected" data-promo="xtra">
-                      <input type="radio" name="promoXtra" value="xtra" checked />
-                      <span class="promo-radio-head"><i class="radio-dot"></i> XTRA</span>
-                      <small>4,5%</small>
-                    </label>
-                    <label class="promo-radio" data-promo="xtraPlus">
-                      <input type="radio" name="promoXtra" value="xtraPlus" />
-                      <span class="promo-radio-head"><i class="radio-dot"></i> XTRA+</span>
-                      <small>6,5%</small>
-                    </label>
-                  </div>
+            <div class="accordion-panel" id="panelPrograms">
+              <label class="option-check is-checked" id="wrapGratisOngkir">
+                <input type="checkbox" id="optGratisOngkir" checked />
+                <div>
+                  <strong>Gratis Ongkir XTRA</strong>
+                  <span>1,5%–11% sesuai kategori. Bisa digabung dengan promo lain.</span>
                 </div>
+              </label>
+              <label class="option-check" id="wrapLiveXtra">
+                <input type="checkbox" id="optLiveXtra" />
+                <div>
+                  <strong>Shopee Live XTRA</strong>
+                  <span>3% (atau 2% jika ikut Promo XTRA), maks. Rp20.000/produk.</span>
+                </div>
+              </label>
+              <span style="font-size: 11.5px; font-weight: 600; color: var(--text-slate); display: block; margin-top: 12px;">Promo XTRA (pilih salah satu)</span>
+              <div class="promo-radio-grid" role="radiogroup" aria-label="Pilih Promo XTRA">
+                <label class="promo-radio" data-promo="none">
+                  <input type="radio" name="promoXtra" value="none" />
+                  <span class="promo-radio-head"><i class="radio-dot"></i> Tidak ikut</span>
+                  <small>0% biaya promo</small>
+                </label>
+                <label class="promo-radio is-selected" data-promo="xtra">
+                  <input type="radio" name="promoXtra" value="xtra" checked />
+                  <span class="promo-radio-head"><i class="radio-dot"></i> Promo XTRA</span>
+                  <small>4,5%, maks. Rp60 rb</small>
+                </label>
+                <label class="promo-radio" data-promo="xtraPlus">
+                  <input type="radio" name="promoXtra" value="xtraPlus" />
+                  <span class="promo-radio-head"><i class="radio-dot"></i> Promo XTRA+</span>
+                  <small>6,5%, maks. Rp80 rb</small>
+                </label>
+              </div>
+            </div>
+          </div>
 
-                <!-- Right: Ads & Operational assumptions -->
-                <div class="adv-box">
-                  <div class="adv-box-title">Biaya Iklan &amp; Operasional Lainnya</div>
-                  <div class="ops-fields-grid">
-                    <div class="mini-field">
-                      <label for="feeAdsShopee">Iklan Shopee Ads</label>
-                      <div class="mini-input-box">
-                        <input type="number" id="feeAdsShopee" class="tabular align-right" min="0" max="50" step="0.5" value="0" />
-                        <span>%</span>
-                      </div>
-                      <small>Dari omzet Shopee</small>
+          <!-- Accordion 2: Sesuaikan asumsi tarif -->
+          <div class="accordion-block" id="accAssumptions" style="margin-top: 10px;">
+            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panelAssumptions">
+              <span class="accordion-title">Sesuaikan asumsi tarif</span>
+              <span class="accordion-summary">Opsional</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-panel" id="panelAssumptions">
+              <div class="adv-box">
+                <div class="adv-box-title">Tarif Shopee, Iklan &amp; Biaya Operasional</div>
+                <div class="ops-fields-grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
+                  <div class="mini-field">
+                    <label for="feeAdsShopee">Iklan Shopee Ads</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feeAdsShopee" class="tabular align-right" min="0" max="50" step="0.5" value="0" />
+                      <span>%</span>
                     </div>
-                    <div class="mini-field">
-                      <label for="feeAdsWeb">Iklan Meta / Google</label>
-                      <div class="mini-input-box">
-                        <input type="number" id="feeAdsWeb" class="tabular align-right" min="0" max="50" step="0.5" value="0" />
-                        <span>%</span>
-                      </div>
-                      <small>Dari omzet website</small>
+                    <small>Dari omzet Shopee</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeAdsWeb">Iklan Meta / Google</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feeAdsWeb" class="tabular align-right" min="0" max="50" step="0.5" value="0" />
+                      <span>%</span>
                     </div>
-                    <div class="mini-field">
-                      <label for="feePacking">Packing &amp; gudang</label>
-                      <div class="mini-input-box">
-                        <span>Rp</span>
-                        <input type="text" id="feePacking" class="tabular" inputmode="numeric" value="0" />
-                      </div>
-                      <small>Per pesanan (sama kedua kanal)</small>
+                    <small>Dari omzet website</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feePacking">Packing &amp; gudang</label>
+                    <div class="mini-input-box">
+                      <span>Rp</span>
+                      <input type="text" id="feePacking" class="tabular" inputmode="numeric" value="0" />
                     </div>
-                    <div class="mini-field">
-                      <label for="feePg">Payment gateway web</label>
-                      <div class="mini-input-box">
-                        <input type="number" id="feePg" class="tabular align-right" min="0" max="10" step="0.1" value="2.5" />
-                        <span>%</span>
-                      </div>
-                      <small>QRIS &amp; kartu</small>
+                    <small>Per pesanan (kedua kanal)</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeAdmin">Biaya administrasi</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feeAdmin" class="tabular align-right" min="0" max="30" step="0.05" value="10" />
+                      <span>%</span>
                     </div>
-                    <div class="mini-field">
-                      <label for="feeWebsite">Biaya bulanan website</label>
-                      <div class="mini-input-box">
-                        <span>Rp</span>
-                        <input type="text" id="feeWebsite" class="tabular" inputmode="numeric" value="1.000.000" />
-                      </div>
-                      <small>Hosting &amp; pemeliharaan</small>
+                    <small>Sudah termasuk PPN</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeOngkir">Gratis Ongkir XTRA</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feeOngkir" class="tabular align-right" min="0" max="30" step="0.1" value="10.5" />
+                      <span>%</span>
                     </div>
-                    <div class="mini-field">
-                      <label for="feeAdmin">Admin Shopee</label>
-                      <div class="mini-input-box">
-                        <input type="number" id="feeAdmin" class="tabular align-right" min="0" max="30" step="0.05" value="10" />
-                        <span>%</span>
-                      </div>
-                      <small>Otomatis ikut kategori</small>
+                    <small>Otomatis ikut kategori</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feePromo">Promo XTRA</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feePromo" class="tabular align-right" min="0" max="30" step="0.1" value="4.5" />
+                      <span>%</span>
                     </div>
+                    <small>Maks. Rp60.000/produk</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feePromoPlus">Promo XTRA+</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feePromoPlus" class="tabular align-right" min="0" max="30" step="0.1" value="6.5" />
+                      <span>%</span>
+                    </div>
+                    <small>Maks. Rp80.000/produk</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeLive">Live XTRA</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feeLive" class="tabular align-right" min="0" max="30" step="0.1" value="3" />
+                      <span>%</span>
+                    </div>
+                    <small>Maks. Rp20.000/produk</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeLivePromo">Live XTRA + promo</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feeLivePromo" class="tabular align-right" min="0" max="30" step="0.1" value="2" />
+                      <span>%</span>
+                    </div>
+                    <small>Jika ikut Promo XTRA/+</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeProcess">Biaya proses pesanan</label>
+                    <div class="mini-input-box">
+                      <span>Rp</span>
+                      <input type="text" id="feeProcess" class="tabular" inputmode="numeric" value="1.250" />
+                    </div>
+                    <small>Biaya tetap per pesanan</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feePg">Payment gateway web</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feePg" class="tabular align-right" min="0" max="10" step="0.1" value="2.5" />
+                      <span>%</span>
+                    </div>
+                    <small>Campuran QRIS &amp; kartu</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeWebsite">Biaya bulanan website</label>
+                    <div class="mini-input-box">
+                      <span>Rp</span>
+                      <input type="text" id="feeWebsite" class="tabular" inputmode="numeric" value="1.000.000" />
+                    </div>
+                    <small>Hosting &amp; pemeliharaan</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeMallPay">Pembayaran Mall</label>
+                    <div class="mini-input-box">
+                      <input type="number" id="feeMallPay" class="tabular align-right" min="0" max="15" step="0.1" value="1.8" />
+                      <span>%</span>
+                    </div>
+                    <small>Hanya aktif untuk Mall</small>
+                  </div>
+                  <div class="mini-field">
+                    <label for="feeMallCap">Batas pembayaran Mall</label>
+                    <div class="mini-input-box">
+                      <span>Rp</span>
+                      <input type="text" id="feeMallCap" class="tabular" inputmode="numeric" value="50.000" />
+                    </div>
+                    <small>Maks. per produk (Mall)</small>
                   </div>
                 </div>
               </div>
@@ -2053,6 +2125,14 @@
       const feePg = $('feePg');
       const feeWebsite = $('feeWebsite');
       const feeAdmin = $('feeAdmin');
+      const feeOngkir = $('feeOngkir');
+      const feePromo = $('feePromo');
+      const feePromoPlus = $('feePromoPlus');
+      const feeLive = $('feeLive');
+      const feeLivePromo = $('feeLivePromo');
+      const feeProcess = $('feeProcess');
+      const feeMallPay = $('feeMallPay');
+      const feeMallCap = $('feeMallCap');
 
       const fmtIdr = (n) => 'Rp' + Math.round(Math.abs(n)).toLocaleString('id-ID');
       const fmtSignedIdr = (n) => (n < 0 ? '−' : '') + fmtIdr(n);
@@ -2073,6 +2153,7 @@
         const cat = CATEGORIES[state.categoryIdx];
         const adminVal = state.storeType === 'mall' ? cat.mallAdmin : cat.nonMallAdmin;
         feeAdmin.value = adminVal;
+        feeOngkir.value = cat.ongkir;
         $('stripCategoryRate').textContent =
           'Admin ' + String(adminVal).replace('.', ',') + '% · Gratis Ongkir ' + String(cat.ongkir).replace('.', ',') + '%';
       }
@@ -2112,10 +2193,13 @@
         const promo = getSelectedPromo();
 
         const adminPct = parseNum(feeAdmin);
-        const ongkirPct = cat.ongkir;
-        const promoPct = promo === 'xtra' ? CONSTANTS.promoXtraPct : promo === 'xtraPlus' ? CONSTANTS.promoPlusPct : 0;
+        const ongkirPct = parseNum(feeOngkir);
+        const promoPct = promo === 'xtra' ? parseNum(feePromo) : promo === 'xtraPlus' ? parseNum(feePromoPlus) : 0;
         const promoCap = promo === 'xtra' ? CONSTANTS.promoXtraCap : promo === 'xtraPlus' ? CONSTANTS.promoPlusCap : Infinity;
-        const livePct = optLiveXtra.checked ? (promo !== 'none' ? CONSTANTS.liveWithPromoPct : CONSTANTS.livePct) : 0;
+        const livePct = optLiveXtra.checked ? (promo !== 'none' ? parseNum(feeLivePromo) : parseNum(feeLive)) : 0;
+        const processFee = parseIdr(feeProcess.value);
+        const mallPayPct = parseNum(feeMallPay);
+        const mallPayCap = parseIdr(feeMallCap.value);
 
         const adsShopeePct = parseNum(feeAdsShopee);
         const adsWebPct = parseNum(feeAdsWeb);
@@ -2128,8 +2212,8 @@
         const mpOngkir = optGratisOngkir.checked ? rev * (ongkirPct / 100) : 0;
         const mpPromo = promo !== 'none' ? Math.min(aov * (promoPct / 100), promoCap) * orders : 0;
         const mpLive = optLiveXtra.checked ? Math.min(aov * (livePct / 100), CONSTANTS.liveCap) * orders : 0;
-        const mpMallPay = isMall ? Math.min(aov * (CONSTANTS.mallPayPct / 100), CONSTANTS.mallPayCap) * orders : 0;
-        const mpProcess = CONSTANTS.processFee * orders;
+        const mpMallPay = isMall ? Math.min(aov * (mallPayPct / 100), mallPayCap) * orders : 0;
+        const mpProcess = processFee * orders;
         const mpAds = rev * (adsShopeePct / 100);
         const mpPacking = packingPerOrder * orders;
         const mpTotalCost = mpAdmin + mpOngkir + mpPromo + mpLive + mpMallPay + mpProcess + mpAds + mpPacking;
@@ -2165,16 +2249,13 @@
             : 'Menghitung porsi <strong>' + activeShare + '% (' + fmtIdr(rev) + ' dari ' + fmtIdr(state.revenue) + ' · ' + fmtNum(orders) + ' pesanan/bulan)</strong>';
         $('shopeeBadge').textContent = isMall ? 'Shopee Mall' : 'Non-Mall';
 
-        // Summary label in accordion
+        // Summary label in accordion 1
         const progNames = [];
         if (optGratisOngkir.checked) progNames.push('Gratis Ongkir');
         if (optLiveXtra.checked) progNames.push('Live XTRA');
         if (promo === 'xtra') progNames.push('Promo XTRA');
         if (promo === 'xtraPlus') progNames.push('Promo XTRA+');
-        if (adsShopeePct > 0 || adsWebPct > 0) progNames.push('Iklan');
-        if (packingPerOrder > 0) progNames.push('Packing');
-        progNames.push('PG ' + String(pgPct).replace('.', ',') + '%');
-        $('advSummary').textContent = progNames.join(' · ');
+        $('programSummary').textContent = progNames.length ? progNames.join(' · ') : 'Tidak ada program';
 
         $('wrapGratisOngkir').classList.toggle('is-checked', optGratisOngkir.checked);
         $('wrapLiveXtra').classList.toggle('is-checked', optLiveXtra.checked);
@@ -2191,8 +2272,8 @@
         if (optGratisOngkir.checked) mpRowsHtml += renderCostRow('Gratis Ongkir XTRA', String(ongkirPct).replace('.', ',') + '% sesuai kategori', mpOngkir);
         if (promo !== 'none') mpRowsHtml += renderCostRow(promo === 'xtra' ? 'Promo XTRA' : 'Promo XTRA+', String(promoPct).replace('.', ',') + '% (maks. ' + fmtIdr(promoCap) + '/produk)', mpPromo);
         if (optLiveXtra.checked) mpRowsHtml += renderCostRow('Shopee Live XTRA', String(livePct).replace('.', ',') + '% (maks. Rp20 rb/produk)', mpLive);
-        if (isMall) mpRowsHtml += renderCostRow('Biaya pembayaran Mall', '1,8% (maks. Rp50 rb/produk)', mpMallPay);
-        mpRowsHtml += renderCostRow('Biaya proses pesanan', fmtNum(orders) + ' pesanan × Rp1.250', mpProcess);
+        if (isMall) mpRowsHtml += renderCostRow('Biaya pembayaran Mall', String(mallPayPct).replace('.', ',') + '% (maks. ' + fmtIdr(mallPayCap) + '/produk)', mpMallPay);
+        mpRowsHtml += renderCostRow('Biaya proses pesanan', fmtNum(orders) + ' pesanan × ' + fmtIdr(processFee), mpProcess);
         if (mpAds > 0) mpRowsHtml += renderCostRow('Iklan Shopee Ads', String(adsShopeePct).replace('.', ',') + '% dari omzet', mpAds);
         if (mpPacking > 0) mpRowsHtml += renderCostRow('Packing & gudang', fmtNum(orders) + ' pesanan × ' + fmtIdr(packingPerOrder), mpPacking);
         $('mpCostRows').innerHTML = mpRowsHtml;
@@ -2373,10 +2454,10 @@
         });
       });
 
-      [feeAdsShopee, feeAdsWeb, feePacking, feePg, feeWebsite, feeAdmin].forEach((el) => {
+      [feeAdsShopee, feeAdsWeb, feePacking, feePg, feeWebsite, feeAdmin, feeOngkir, feePromo, feePromoPlus, feeLive, feeLivePromo, feeProcess, feeMallPay, feeMallCap].forEach((el) => {
         el.addEventListener('input', calculate);
       });
-      [feePacking, feeWebsite].forEach((el) => {
+      [feePacking, feeWebsite, feeProcess, feeMallCap].forEach((el) => {
         el.addEventListener('blur', () => {
           el.value = fmtNum(parseIdr(el.value));
         });
@@ -2405,6 +2486,13 @@
         feePacking.value = '0';
         feePg.value = 2.5;
         feeWebsite.value = '1.000.000';
+        feePromo.value = CONSTANTS.promoXtraPct;
+        feePromoPlus.value = CONSTANTS.promoPlusPct;
+        feeLive.value = CONSTANTS.livePct;
+        feeLivePromo.value = CONSTANTS.liveWithPromoPct;
+        feeProcess.value = fmtNum(CONSTANTS.processFee);
+        feeMallPay.value = CONSTANTS.mallPayPct;
+        feeMallCap.value = fmtNum(CONSTANTS.mallPayCap);
 
         document.querySelector('input[name="promoXtra"][value="xtra"]').checked = true;
         document.querySelectorAll('.promo-radio').forEach((c) => c.classList.toggle('is-selected', c.dataset.promo === 'xtra'));
@@ -2424,10 +2512,12 @@
         calculate();
       });
 
-      document.querySelector('.accordion-trigger').addEventListener('click', function () {
-        const block = this.closest('.accordion-block');
-        const open = block.classList.toggle('is-open');
-        this.setAttribute('aria-expanded', String(open));
+      document.querySelectorAll('.accordion-block .accordion-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', function () {
+          const block = this.closest('.accordion-block');
+          const open = block.classList.toggle('is-open');
+          this.setAttribute('aria-expanded', String(open));
+        });
       });
 
       $('menuToggle').addEventListener('click', function () {
