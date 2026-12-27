@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalkulator Biaya Marketplace vs Toko Online | Kanabaru</title>
-  <meta name="description" content="Hitung perbandingan potongan Shopee dengan biaya menjalankan website toko online sendiri. Tarif terbaru Desember 2026, gratis, tanpa daftar." />
+  <title>Kalkulator Laba Rugi: Shopee vs Website Sendiri | Kanabaru</title>
+  <meta name="description" content="Bandingkan profit bersih dan margin antara jualan di Shopee vs website toko online sendiri dalam format laporan keuangan sederhana. Tarif Desember 2026." />
   <link rel="icon" type="image/png" href="kanabaru_icon_full.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +26,6 @@
       --brand-navy-hover: #29377D;
       --brand-blue: #3E7DC2;
       --brand-cyan: #4FA6CC;
-      --brand-cyan-bright: #5AC8FA;
       --brand-aqua: #7CCBCB;
 
       --text-ink: #0B1B34;
@@ -39,9 +38,10 @@
       --text-on-dark-muted: #9DB0CA;
 
       --status-save: #5AC8F5;
-      --status-cost: #FF8A7A;
-      --status-cost-bg: rgba(255, 138, 122, 0.12);
       --status-save-bg: rgba(90, 200, 245, 0.12);
+      --status-cost: #FF8A7A;
+      --status-cost-bg: rgba(255, 138, 122, 0.14);
+      --status-neg-light: #C0392B;
 
       --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -51,7 +51,7 @@
       --radius-md: 12px;
       --radius-lg: 16px;
       --shadow-card: 0 10px 30px -12px rgba(11, 27, 52, 0.08), 0 2px 8px -2px rgba(11, 27, 52, 0.04);
-      --shadow-dark: 0 18px 42px -16px rgba(6, 21, 40, 0.45);
+      --shadow-dark: 0 18px 42px -16px rgba(6, 21, 40, 0.42);
     }
 
     *, *::before, *::after {
@@ -70,7 +70,7 @@
       font-size: 15px;
       line-height: 1.55;
       color: var(--text-ink);
-      background-color: var(--bg-surface);
+      background: var(--bg-surface);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -108,7 +108,7 @@
     }
 
     /* ==========================================================================
-       HEADER / NAVBAR
+       HEADER
        ========================================================================== */
     .site-header {
       position: sticky;
@@ -124,13 +124,7 @@
       align-items: center;
       justify-content: space-between;
       height: 72px;
-      gap: 24px;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
+      gap: 20px;
     }
 
     .brand-logo img {
@@ -141,14 +135,10 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 22px;
       font-size: 14px;
       font-weight: 500;
       color: var(--text-body);
-    }
-
-    .nav-links a {
-      transition: color 0.15s ease;
     }
 
     .nav-links a:hover,
@@ -160,6 +150,32 @@
       font-weight: 600;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-ice);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand-navy);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .version-pill:hover {
+      border-color: var(--brand-navy);
+      background: #E9EFF8;
+    }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -169,7 +185,7 @@
       color: #FFFFFF;
       font-size: 14px;
       font-weight: 600;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
       border: none;
       cursor: pointer;
@@ -180,28 +196,6 @@
     .btn-primary:hover {
       background: var(--brand-navy-hover);
       transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #FFFFFF;
-      color: var(--text-ink);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 11px 20px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-ice);
-      border-color: var(--brand-blue);
     }
 
     .menu-toggle {
@@ -220,7 +214,7 @@
       display: none;
       border-top: 1px solid var(--border-soft);
       background: #FFFFFF;
-      padding: 14px 24px 20px;
+      padding: 12px 24px 20px;
     }
 
     .mobile-menu.is-open {
@@ -246,7 +240,7 @@
     }
 
     /* ==========================================================================
-       EYEBROW & HERO
+       HERO
        ========================================================================== */
     .eyebrow {
       display: inline-flex;
@@ -258,7 +252,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--brand-navy);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .three-diamonds {
@@ -280,20 +274,20 @@
     .diamond-dot--aqua { background: var(--brand-aqua); }
 
     .hero {
-      padding: 44px 0 28px;
+      padding: 38px 0 24px;
     }
 
     .hero-inner {
-      max-width: 720px;
+      max-width: 780px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
       font-weight: 700;
-      line-height: 1.14;
+      line-height: 1.16;
       letter-spacing: -0.025em;
       color: var(--text-ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 .accent {
@@ -301,20 +295,20 @@
     }
 
     .hero-lead {
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.6;
       color: var(--text-slate);
-      margin-bottom: 18px;
-      max-width: 630px;
+      margin-bottom: 14px;
+      max-width: 680px;
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 18px;
+      gap: 8px 18px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -335,26 +329,27 @@
     }
 
     /* ==========================================================================
-       MAIN CALCULATOR GRID
+       SCENARIO INPUT BAR (TOP)
        ========================================================================== */
-    .calc-section {
-      padding: 8px 0 64px;
+    .scenario-section {
+      padding: 4px 0 24px;
     }
 
-    .calc-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    /* LEFT: INPUT CARD */
-    .input-card {
+    .scenario-card {
       background: var(--bg-ice);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 24px 28px;
       box-shadow: var(--shadow-card);
+    }
+
+    .scenario-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .card-kicker {
@@ -364,26 +359,50 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--brand-navy);
-      margin-bottom: 20px;
+    }
+
+    .top-bar-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-slate);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-switch button.is-active {
+      background: var(--brand-navy);
+      color: #FFFFFF;
     }
 
     .reset-btn {
-      font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0;
-      text-transform: none;
       color: var(--text-slate);
       background: transparent;
       border: none;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 4px 8px;
       border-radius: 6px;
-      transition: color 0.15s ease, background 0.15s ease;
     }
 
     .reset-btn:hover {
@@ -391,30 +410,34 @@
       background: rgba(52, 69, 154, 0.07);
     }
 
-    .field-group {
-      margin-bottom: 24px;
+    /* Row 1: Omzet + HPP */
+    .inputs-row-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 20px;
     }
 
     .field-row-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 8px;
+      gap: 12px;
+      margin-bottom: 6px;
     }
 
     .field-label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-ink);
       display: block;
     }
 
     .field-help {
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.45;
       color: var(--text-slate);
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .inline-number-box {
@@ -424,9 +447,12 @@
       background: #FFFFFF;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 7px 12px;
-      min-width: 146px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 6px 11px;
+      min-width: 144px;
+    }
+
+    .inline-number-box--compact {
+      min-width: 80px;
     }
 
     .inline-number-box:focus-within {
@@ -434,15 +460,10 @@
       box-shadow: 0 0 0 3px rgba(62, 125, 194, 0.14);
     }
 
-    .inline-number-box--compact {
-      min-width: 86px;
-    }
-
     .inline-number-box .unit {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--text-slate);
-      user-select: none;
     }
 
     .inline-number-box input {
@@ -450,13 +471,12 @@
       border: none;
       background: transparent;
       text-align: right;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text-ink);
       outline: none;
     }
 
-    /* Slider */
     .range-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -472,29 +492,24 @@
       );
       outline: none;
       cursor: pointer;
-      margin: 10px 0 4px;
+      margin: 8px 0 4px;
     }
 
     .range-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 6px;
       background: var(--brand-navy);
       border: 2.5px solid #FFFFFF;
       box-shadow: 0 2px 6px rgba(11, 27, 52, 0.25);
       cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .range-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.08);
     }
 
     .range-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 6px;
       background: var(--brand-navy);
       border: 2.5px solid #FFFFFF;
@@ -502,22 +517,21 @@
       cursor: pointer;
     }
 
-    /* Preset pills */
     .preset-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .preset-pill {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--text-body);
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 4px 10px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -533,42 +547,60 @@
       color: #FFFFFF;
     }
 
-    /* Two-column inputs: Kategori & Tipe toko */
-    .two-col-fields {
+    /* Conditional partial-share row */
+    .partial-share-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px dashed var(--brand-blue);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .partial-share-bar.is-visible {
+      display: flex;
+    }
+
+    .partial-share-bar .field-label {
+      font-size: 13px;
+    }
+
+    .partial-share-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Row 2: Kategori + Tipe toko + AOV */
+    .inputs-row-2 {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 14px;
-      align-items: end;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 0.9fr);
+      gap: 16px;
+      align-items: start;
     }
 
     .field-stack {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-    }
-
-    /* Fixed Select (NO double arrow!) */
-    .select-wrap {
-      position: relative;
-      width: 100%;
+      gap: 6px;
     }
 
     .custom-select {
       width: 100%;
-      height: 46px;
+      height: 44px;
       background: #FFFFFF;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 0 14px;
-      font-size: 14px;
+      padding: 0 12px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text-ink);
       cursor: pointer;
-      line-height: 44px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .custom-select:focus {
@@ -577,24 +609,13 @@
       box-shadow: 0 0 0 3px rgba(62, 125, 194, 0.14);
     }
 
-    .select-chevron {
-      position: absolute;
-      right: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--text-slate);
-    }
-
-    /* Segmented toggle: Tipe toko */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      height: 46px;
+      height: 44px;
       background: #FFFFFF;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      overflow: hidden;
       padding: 3px;
       gap: 3px;
     }
@@ -603,65 +624,58 @@
       border: none;
       background: transparent;
       border-radius: 6px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-slate);
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .segmented button:hover {
-      color: var(--text-ink);
     }
 
     .segmented button.is-active {
       background: var(--brand-navy);
       color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(52, 69, 154, 0.25);
     }
 
-    /* Dynamic rate summary strip */
-    .rate-strip {
+    .full-number-box {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
-      margin-top: 10px;
-      padding: 9px 12px;
+      gap: 6px;
+      height: 44px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--border-soft);
+      padding: 0 12px;
+    }
+
+    .full-number-box:focus-within {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(62, 125, 194, 0.14);
+    }
+
+    .full-number-box span {
       font-size: 12.5px;
-      color: var(--text-body);
-    }
-
-    .rate-strip strong {
-      color: var(--text-ink);
-      font-weight: 600;
-    }
-
-    .rate-strip-note {
+      font-weight: 500;
       color: var(--text-slate);
-      margin-left: auto;
-      font-size: 12px;
     }
 
-    /* Divider & Accordions */
-    .divider {
+    .full-number-box input {
+      width: 100%;
       border: none;
+      background: transparent;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-ink);
+      outline: none;
+    }
+
+    /* Expandable extra settings — native <details> so it NEVER fails in any browser */
+    details.accordion-block {
+      margin-top: 14px;
       border-top: 1px solid var(--border-soft);
-      margin: 22px 0 6px;
     }
 
-    .accordion-block {
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .accordion-block:last-child {
-      border-bottom: none;
-    }
-
-    .accordion-trigger {
+    details.accordion-block > summary.accordion-trigger {
+      list-style: none;
       width: 100%;
       display: flex;
       align-items: center;
@@ -669,18 +683,19 @@
       gap: 12px;
       background: transparent;
       border: none;
-      padding: 16px 0;
+      padding: 15px 0 4px;
       text-align: left;
       cursor: pointer;
+      user-select: none;
+    }
+
+    details.accordion-block > summary.accordion-trigger::-webkit-details-marker {
+      display: none;
     }
 
     .accordion-title {
       font-size: 14px;
       font-weight: 600;
-      color: var(--text-ink);
-    }
-
-    .accordion-title--accent {
       color: var(--brand-navy);
     }
 
@@ -688,7 +703,6 @@
       font-size: 12.5px;
       color: var(--text-slate);
       margin-left: auto;
-      text-align: right;
     }
 
     .accordion-icon {
@@ -699,63 +713,151 @@
       align-items: center;
       justify-content: center;
       color: var(--brand-navy);
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.15s ease;
+      transition: transform 0.2s ease;
     }
 
-    .accordion-trigger:hover .accordion-icon {
-      background: rgba(52, 69, 154, 0.08);
-    }
-
-    .accordion-block.is-open .accordion-icon {
+    details.accordion-block[open] > summary .accordion-icon {
       transform: rotate(45deg);
     }
 
     .accordion-panel {
-      display: none;
-      padding: 2px 0 18px;
+      padding: 14px 0 6px;
     }
 
-    .accordion-block.is-open .accordion-panel {
-      display: block;
+    .inputs-row-ads {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+      align-items: start;
     }
 
-    /* Checkboxes (Gratis Ongkir & Live XTRA) */
+    /* Two side-by-side channel-specific setting boxes: Shopee (left) vs Website (right) */
+    .channel-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      align-items: start;
+    }
+
+    .channel-panel {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .channel-panel--shopee {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid #6D82A8;
+    }
+
+    .channel-panel--website {
+      background: #EEF5FD;
+      border: 1px solid #B7D3F2;
+      border-top: 3px solid var(--brand-navy);
+    }
+
+    .channel-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .channel-panel--website .channel-panel-head {
+      border-bottom-color: #CEE0F5;
+    }
+
+    .channel-panel-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-body);
+    }
+
+    .channel-panel--website .channel-panel-title {
+      color: var(--brand-navy);
+    }
+
+    .channel-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-ice);
+      color: var(--text-slate);
+    }
+
+    .channel-panel--website .channel-chip {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+    }
+
+    .advanced-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .adv-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .adv-box-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-navy);
+      margin-bottom: 12px;
+    }
+
     .option-check {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 11px 12px;
+      gap: 10px;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
-      background: #FFFFFF;
+      background: var(--bg-ice);
       border: 1px solid var(--border-soft);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .option-check:hover {
-      border-color: var(--brand-blue);
     }
 
     .option-check.is-checked {
       border-color: var(--brand-navy);
-      background: #F8FAFE;
+      background: #F4F7FE;
     }
 
     .option-check input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       margin-top: 2px;
-      border-radius: 5px;
+      border-radius: 4px;
       border: 1.5px solid var(--border-strong);
       background: #FFFFFF;
       flex-shrink: 0;
       position: relative;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .option-check input[type="checkbox"]:checked {
@@ -767,62 +869,43 @@
       content: "";
       position: absolute;
       left: 5px;
-      top: 2px;
-      width: 5px;
+      top: 1px;
+      width: 4px;
       height: 9px;
       border: solid #FFFFFF;
       border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }
 
-    .option-text strong {
+    .option-check strong {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-ink);
     }
 
-    .option-text span {
+    .option-check span {
       display: block;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 11.5px;
       color: var(--text-slate);
-      margin-top: 2px;
-    }
-
-    /* Radio group for Promo XTRA (DISTINCT FROM CHECKBOX!) */
-    .radio-group-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-slate);
-      margin: 14px 0 8px;
-      display: block;
     }
 
     .promo-radio-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 7px;
+      margin-top: 8px;
     }
 
     .promo-radio {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: 11px 12px;
+      gap: 2px;
+      padding: 9px 10px;
       border-radius: var(--radius-sm);
-      background: #FFFFFF;
+      background: var(--bg-ice);
       border: 1px solid var(--border-soft);
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .promo-radio:hover {
-      border-color: var(--brand-blue);
     }
 
     .promo-radio.is-selected {
@@ -840,22 +923,21 @@
     .promo-radio-head {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 13px;
+      gap: 6px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text-ink);
     }
 
     .radio-dot {
-      width: 15px;
-      height: 15px;
+      width: 13px;
+      height: 13px;
       border-radius: 999px;
       border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: #FFFFFF;
     }
 
     .promo-radio.is-selected .radio-dot {
@@ -864,62 +946,54 @@
 
     .promo-radio.is-selected .radio-dot::after {
       content: "";
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 999px;
       background: var(--brand-navy);
     }
 
     .promo-radio small {
-      font-size: 11.5px;
-      line-height: 1.35;
+      font-size: 11px;
       color: var(--text-slate);
-      padding-left: 22px;
+      padding-left: 19px;
     }
 
-    /* Assumptions editable grid */
-    .assumptions-grid {
+    .ops-fields-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .mini-field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .mini-field label {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-ink);
     }
 
     .mini-field small {
       font-size: 11px;
-      line-height: 1.35;
       color: var(--text-slate);
     }
 
     .mini-input-box {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: #FFFFFF;
+      gap: 5px;
+      height: 38px;
+      background: var(--bg-ice);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 8px 11px;
-    }
-
-    .mini-input-box:focus-within {
-      border-color: var(--brand-blue);
-      box-shadow: 0 0 0 3px rgba(62, 125, 194, 0.14);
+      padding: 0 10px;
     }
 
     .mini-input-box span {
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 12px;
       color: var(--text-slate);
     }
 
@@ -927,9 +1001,8 @@
       width: 100%;
       border: none;
       background: transparent;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-ink);
       outline: none;
     }
 
@@ -938,292 +1011,426 @@
     }
 
     /* ==========================================================================
-       RIGHT: STICKY DARK RESULTS CARD
+       SIDE-BY-SIDE FINANCIAL STATEMENT (LAPORAN LABA RUGI)
        ========================================================================== */
-    .result-card {
-      position: sticky;
-      top: 96px;
-      background: var(--bg-midnight);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-dark);
-      border: 1px solid rgba(124, 203, 203, 0.14);
+    .pnl-section {
+      padding: 8px 0 32px;
     }
 
-    .result-kicker {
+    .pnl-scope-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--text-slate);
+    }
+
+    .pnl-scope-note strong {
+      color: var(--text-ink);
+    }
+
+    .pnl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pnl-card {
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .pnl-card--shopee {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pnl-card--website {
+      background: var(--bg-midnight);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(90, 200, 245, 0.28);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .pnl-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pnl-card--website .pnl-header {
+      border-bottom-color: var(--border-midnight);
+    }
+
+    .pnl-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-slate);
+      margin-bottom: 2px;
+    }
+
+    .pnl-card--website .pnl-tag {
+      color: var(--status-save);
+    }
+
+    .pnl-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .pnl-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-ice);
+      color: var(--text-body);
+      white-space: nowrap;
+    }
+
+    .pnl-card--website .pnl-badge {
+      background: rgba(90, 200, 245, 0.14);
+      color: var(--status-save);
+    }
+
+    .pnl-body {
+      padding: 18px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pnl-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 7px 0;
+      font-size: 13.5px;
+    }
+
+    .pnl-row .row-label {
+      color: var(--text-body);
+    }
+
+    .pnl-card--website .pnl-row .row-label {
+      color: #D1DFEE;
+    }
+
+    .pnl-row .row-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-slate);
+      margin-top: 1px;
+    }
+
+    .pnl-card--website .pnl-row .row-sub {
+      color: var(--text-on-dark-muted);
+    }
+
+    .pnl-row .row-val {
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-ink);
+    }
+
+    .pnl-card--website .pnl-row .row-val {
+      color: #FFFFFF;
+    }
+
+    .pnl-row.is-minus .row-val {
+      color: var(--text-slate);
+    }
+
+    .pnl-card--website .pnl-row.is-minus .row-val {
+      color: #B4C6DC;
+    }
+
+    .pnl-row.is-revenue .row-val {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pnl-subtotal {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      margin: 10px 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-ice);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pnl-card--website .pnl-subtotal {
+      background: var(--bg-midnight-card);
+    }
+
+    .pnl-subtotal .sub-pct {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-slate);
+      margin-left: 6px;
+    }
+
+    .pnl-card--website .pnl-subtotal .sub-pct {
+      color: var(--text-on-dark-muted);
+    }
+
+    .pnl-group-heading {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-slate);
+      margin: 4px 0 6px;
+    }
+
+    .pnl-card--website .pnl-group-heading {
+      color: var(--status-save);
+    }
+
+    .pnl-total-cost {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .pnl-card--website .pnl-total-cost {
+      border-top-color: var(--border-midnight);
+    }
+
+    .pnl-total-cost .val-cost {
+      color: var(--status-neg-light);
+    }
+
+    .pnl-card--website .pnl-total-cost .val-cost {
+      color: #F4A295;
+    }
+
+    .pnl-spacer {
+      flex: 1;
+      min-height: 12px;
+    }
+
+    .pnl-footer {
+      padding: 20px 24px 22px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-ice);
+    }
+
+    .pnl-card--website .pnl-footer {
+      border-top-color: rgba(90, 200, 245, 0.2);
+      background: #0A1D36;
+    }
+
+    .profit-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .profit-label {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-on-dark-muted);
-      margin-bottom: 14px;
+      color: var(--text-slate);
     }
 
-    /* Scope context banner — solves the "Rp750 jt vs Rp29 jt" confusion! */
-    .scope-banner {
-      background: var(--bg-midnight-card);
-      border: 1px solid rgba(90, 200, 245, 0.24);
-      border-left: 3px solid var(--status-save);
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #DCE8F6;
-      margin-bottom: 20px;
+    .pnl-card--website .profit-label {
+      color: var(--status-save);
     }
 
-    .scope-banner strong {
-      color: #FFFFFF;
-      font-weight: 600;
+    .profit-value {
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+      text-align: right;
+      margin-left: auto;
     }
 
-    .headline-metric {
-      margin-bottom: 20px;
+    .pnl-card--website .profit-value {
+      color: var(--status-save);
     }
 
-    .headline-label {
-      display: inline-flex;
+    .profit-value.is-negative {
+      color: var(--status-neg-light);
+    }
+
+    .pnl-card--website .profit-value.is-negative {
+      color: var(--status-cost);
+    }
+
+    .profit-meta {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-body);
+    }
+
+    .pnl-card--website .profit-meta {
+      color: #CBD9EB;
+    }
+
+    .margin-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--brand-navy);
+    }
+
+    .pnl-card--website .margin-pill {
+      background: var(--status-save-bg);
+      border-color: rgba(90, 200, 245, 0.35);
+      color: var(--status-save);
+    }
+
+    /* ==========================================================================
+       VERDICT SUMMARY BANNER
+       ========================================================================== */
+    .verdict-section {
+      padding: 0 0 60px;
+    }
+
+    .verdict-card {
+      background: var(--bg-ice);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .verdict-kicker {
+      display: inline-flex;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
-      background: var(--status-save-bg);
-      color: var(--status-save);
+      background: rgba(52, 69, 154, 0.1);
+      color: var(--brand-navy);
       margin-bottom: 10px;
     }
 
-    .headline-label.is-cost {
-      background: var(--status-cost-bg);
-      color: var(--status-cost);
+    .verdict-kicker.is-cost {
+      background: rgba(192, 57, 43, 0.12);
+      color: var(--status-neg-light);
     }
 
-    .headline-value-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .headline-value {
-      font-size: clamp(2rem, 3.2vw, 2.55rem);
+    .verdict-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
       font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: var(--status-save);
+      line-height: 1.3;
+      color: var(--text-ink);
+      margin-bottom: 12px;
     }
 
-    .headline-value.is-cost {
-      color: var(--status-cost);
+    .verdict-title .hl {
+      color: var(--brand-navy);
     }
 
-    .headline-unit {
-      font-size: 14px;
-      color: var(--text-on-dark-muted);
+    .verdict-title .hl-cost {
+      color: var(--status-neg-light);
     }
 
-    .headline-sub {
-      font-size: 13px;
-      color: #CBD9EB;
-      line-height: 1.45;
-    }
-
-    /* Comparison Bars */
-    .compare-bars {
-      padding: 18px 0;
-      border-top: 1px solid var(--border-midnight);
-      border-bottom: 1px solid var(--border-midnight);
+    .verdict-bars {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .bar-row-head {
+    .v-bar-head {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      margin-bottom: 6px;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      color: var(--text-body);
     }
 
-    .bar-row-head span {
-      color: #DCE8F6;
+    .v-bar-head strong {
+      color: var(--text-ink);
     }
 
-    .bar-row-head strong {
-      font-size: 14px;
-      font-weight: 600;
-      color: #FFFFFF;
-    }
-
-    .bar-track {
-      width: 100%;
+    .v-bar-track {
       height: 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: #DCE6F2;
       overflow: hidden;
     }
 
-    .bar-fill {
+    .v-bar-fill--mp {
       height: 100%;
       border-radius: 999px;
+      background: #6D82A8;
       transition: width 0.25s ease;
     }
 
-    .bar-fill--mp {
-      background: var(--status-save);
+    .v-bar-fill--web {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--brand-navy);
+      transition: width 0.25s ease;
     }
 
-    .bar-fill--web {
-      background: #4F78B8;
-    }
-
-    /* Metrics Grid 2x2 */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border: 1px solid var(--border-midnight);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      margin: 18px 0 14px;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .metric-cell {
-      padding: 12px 14px;
-      border-right: 1px solid var(--border-midnight);
-      border-bottom: 1px solid var(--border-midnight);
-    }
-
-    .metric-cell:nth-child(2n) {
-      border-right: none;
-    }
-
-    .metric-cell:nth-child(n+3) {
-      border-bottom: none;
-    }
-
-    .metric-cell-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-on-dark-muted);
-      margin-bottom: 4px;
-    }
-
-    .metric-cell-value {
-      font-size: 17px;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.25;
-    }
-
-    .metric-cell-sub {
-      font-size: 11px;
-      color: var(--text-on-dark-muted);
-      margin-top: 2px;
-    }
-
-    /* Expandable Breakdown inside dark card */
-    .breakdown-toggle {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-midnight);
-      border-radius: var(--radius-sm);
-      color: #DCE8F6;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .breakdown-toggle:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.24);
-    }
-
-    .breakdown-toggle .chevron {
-      transition: transform 0.2s ease;
-    }
-
-    .breakdown-toggle[aria-expanded="true"] .chevron {
-      transform: rotate(180deg);
-    }
-
-    .breakdown-panel {
-      display: none;
-      margin-top: 8px;
-      background: var(--bg-midnight-card);
-      border: 1px solid var(--border-midnight);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 12px;
-    }
-
-    .breakdown-panel.is-open {
-      display: block;
-    }
-
-    .bd-heading {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--status-save);
-      margin: 8px 0 5px;
-    }
-
-    .bd-heading:first-child {
-      margin-top: 0;
-    }
-
-    .bd-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 3px 0;
-      color: #CBD9EB;
-    }
-
-    .bd-row.is-total {
-      border-top: 1px dashed var(--border-midnight);
-      margin-top: 4px;
-      padding-top: 6px;
-      font-weight: 600;
-      color: #FFFFFF;
-    }
-
-    /* Break-even callout */
-    .breakeven-box {
-      margin: 14px 0 18px;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid var(--brand-aqua);
-      font-size: 12.5px;
+    .verdict-breakeven {
+      font-size: 13px;
+      color: var(--text-slate);
       line-height: 1.5;
-      color: #DCE8F6;
     }
 
-    .breakeven-box strong {
-      color: #FFFFFF;
-      font-weight: 600;
+    .verdict-breakeven strong {
+      color: var(--text-ink);
+    }
+
+    .verdict-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .cta-wa {
@@ -1234,57 +1441,70 @@
       gap: 8px;
       padding: 13px 18px;
       border-radius: var(--radius-sm);
-      background: var(--status-save);
-      color: #061528;
+      background: var(--brand-navy);
+      color: #FFFFFF;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       border: none;
       cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .cta-wa:hover {
-      filter: brightness(1.06);
+      background: var(--brand-navy-hover);
       transform: translateY(-1px);
     }
 
-    .result-disclaimer {
+    .btn-secondary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text-ink);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand-navy);
+    }
+
+    .verdict-actions small {
       font-size: 11.5px;
-      line-height: 1.5;
-      color: var(--text-on-dark-muted);
-      margin-top: 12px;
+      color: var(--text-slate);
+      line-height: 1.45;
+      text-align: center;
     }
 
     /* ==========================================================================
-       ASSUMPTIONS & SCENARIOS SECTION
+       ASSUMPTIONS & FOOTER
        ========================================================================== */
     .section-ice {
       background: var(--bg-ice);
       border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 64px 0;
-    }
-
-    .section-plain {
-      padding: 64px 0;
+      padding: 52px 0;
     }
 
     .section-head {
       max-width: 680px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-size: 1.65rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: var(--text-ink);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .section-head p {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--text-slate);
     }
 
@@ -1297,11 +1517,11 @@
 
     .assumption-row {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-      gap: 16px;
-      padding: 15px 22px;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+      gap: 14px;
+      padding: 13px 20px;
       border-bottom: 1px solid var(--border-soft);
-      align-items: start;
+      font-size: 13.5px;
     }
 
     .assumption-row:last-child {
@@ -1309,14 +1529,11 @@
     }
 
     .assumption-row dt {
-      font-size: 14px;
       font-weight: 600;
       color: var(--text-ink);
     }
 
     .assumption-row dd {
-      font-size: 13.5px;
-      line-height: 1.55;
       color: var(--text-slate);
     }
 
@@ -1333,236 +1550,11 @@
       text-underline-offset: 2px;
     }
 
-    /* Interactive 3-scenario cards */
-    .scenarios-head {
-      margin: 44px 0 14px;
-    }
-
-    .scenarios-head h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-ink);
-      margin-bottom: 4px;
-    }
-
-    .scenarios-head p {
-      font-size: 13.5px;
-      color: var(--text-slate);
-    }
-
-    .scenarios-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .scenario-card {
-      text-align: left;
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .scenario-card:hover {
-      border-color: var(--brand-navy);
-      box-shadow: var(--shadow-card);
-      transform: translateY(-2px);
-    }
-
-    .scenario-card .sc-omzet {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-slate);
-    }
-
-    .scenario-card .sc-save {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--brand-navy);
-    }
-
-    .scenario-card .sc-action {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--brand-blue);
-      margin-top: 6px;
-    }
-
-    /* Not counted box */
-    .not-counted-box {
-      margin-top: 28px;
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--brand-navy);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-    }
-
-    .not-counted-box h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-ink);
-      margin-bottom: 10px;
-    }
-
-    .not-counted-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 20px;
-      list-style: none;
-      margin-bottom: 12px;
-    }
-
-    .not-counted-grid li {
-      font-size: 13.5px;
-      color: var(--text-body);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .not-counted-grid li::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 2px;
-      transform: rotate(45deg);
-      background: var(--brand-blue);
-      flex-shrink: 0;
-    }
-
-    .not-counted-box p {
-      font-size: 13px;
-      color: var(--text-slate);
-      line-height: 1.5;
-    }
-
-    /* ==========================================================================
-       FAQ SECTION
-       ========================================================================== */
-    .faq-list {
-      max-width: 780px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .faq-item summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-ink);
-      cursor: pointer;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: "+";
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--brand-navy);
-      transition: transform 0.15s ease;
-    }
-
-    .faq-item[open] summary::after {
-      transform: rotate(45deg);
-    }
-
-    .faq-item p {
-      padding: 0 0 18px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-slate);
-    }
-
-    /* ==========================================================================
-       BOTTOM CTA & FOOTER
-       ========================================================================== */
-    .cta-banner {
-      background: var(--bg-midnight);
-      color: #FFFFFF;
-      padding: 56px 0;
-    }
-
-    .cta-banner-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .cta-banner h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .cta-banner p {
-      font-size: 14.5px;
-      color: #CBD9EB;
-      max-width: 520px;
-    }
-
-    .cta-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .cta-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .cta-actions small {
-      font-size: 12px;
-      color: var(--text-on-dark-muted);
-    }
-
-    .btn-ghost-dark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 600;
-      transition: background 0.15s ease;
-    }
-
-    .btn-ghost-dark:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
     .site-footer {
-      background: #040F1D;
+      background: var(--bg-midnight);
       color: var(--text-on-dark-muted);
       padding: 26px 0;
       font-size: 13px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .footer-inner {
@@ -1587,53 +1579,49 @@
        RESPONSIVE
        ========================================================================== */
     @media (max-width: 960px) {
-      .calc-grid {
-        grid-template-columns: 1fr;
+      .inputs-row-2 {
+        grid-template-columns: 1fr 1fr;
       }
-
-      .result-card {
-        position: static;
+      .channel-settings-grid,
+      .advanced-grid,
+      .pnl-grid,
+      .verdict-card {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 720px) {
       .nav-links,
-      .header-cta {
+      .header-actions {
         display: none;
       }
-
       .menu-toggle {
         display: inline-flex;
       }
-
       .hero {
-        padding: 32px 0 22px;
+        padding: 28px 0 18px;
       }
-
-      .input-card,
-      .result-card {
-        padding: 22px 18px;
+      .scenario-card,
+      .verdict-card {
+        padding: 20px 16px;
       }
-
-      .two-col-fields,
+      .pnl-header,
+      .pnl-body,
+      .pnl-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .inputs-row-1,
+      .inputs-row-2,
+      .inputs-row-ads,
       .promo-radio-grid,
-      .assumptions-grid,
-      .scenarios-grid,
-      .not-counted-grid,
+      .ops-fields-grid,
       .assumption-row {
         grid-template-columns: 1fr;
       }
-
-      .rate-strip-note {
-        margin-left: 0;
-        width: 100%;
-      }
-
       .field-row-top {
         flex-wrap: wrap;
-        gap: 8px;
       }
-
       .inline-number-box {
         width: 100%;
       }
@@ -1649,13 +1637,15 @@
         <img src="kanabaru_horizontal_full.svg" alt="Kanabaru — Commerce Growth Partner" />
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="index.html">Beranda</a>
+        <a href="https://kanabaru.com/">Beranda</a>
         <a href="https://kanabaru.com/tentang/">Tentang</a>
-        <a href="kalkulator.html" class="is-active">Kalkulator</a>
+        <a href="./" class="is-active">Kalkulator</a>
         <a href="https://kanabaru.com/artikel/">Artikel</a>
         <a href="https://kanabaru.com/kontak/">Kontak</a>
       </nav>
-      <a href="https://kanabaru.com/kontak/" class="btn-primary header-cta">Konsultasi Gratis</a>
+      <div class="header-actions">
+        <a href="https://kanabaru.com/kontak/" class="btn-primary">Konsultasi Gratis</a>
+      </div>
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="4" y1="8" x2="20" y2="8"></line>
@@ -1664,9 +1654,8 @@
       </button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">Beranda</a>
-      <a href="https://kanabaru.com/tentang/">Tentang</a>
-      <a href="kalkulator.html" class="is-active">Kalkulator</a>
+      <a href="https://kanabaru.com/">Beranda</a>
+      <a href="./" class="is-active">Kalkulator</a>
       <a href="https://kanabaru.com/artikel/">Artikel</a>
       <a href="https://kanabaru.com/kontak/">Kontak</a>
       <a href="https://kanabaru.com/kontak/" class="btn-primary">Konsultasi Gratis</a>
@@ -1684,44 +1673,48 @@
               <i class="diamond-dot diamond-dot--blue"></i>
               <i class="diamond-dot diamond-dot--aqua"></i>
             </span>
-            Kalkulator Biaya Kanal
+            Simulasi Laba Rugi · Biaya Kanal
           </div>
-          <h1>Berapa yang diambil <span class="accent">marketplace</span> dari penjualan Anda?</h1>
+          <h1>Kalau jualan di <span class="accent">Shopee vs Website sendiri</span>, lebih besar mana profitnya?</h1>
           <p class="hero-lead">
-            Masukkan omzet bulanan dan pilih kategori produk Anda. Kalkulator ini membandingkan potongan Shopee dengan biaya menjalankan website toko online sendiri — memakai tarif terbaru Desember 2026.
+            Masukkan skenario penjualan toko Anda di bawah. Kami susun perbandingannya seperti laporan keuangan sederhana — mulai dari omzet, dikurangi modal dan biaya operasional, sampai sisa profit bersih.
           </p>
           <div class="hero-meta">
-            <span><i class="meta-dot"></i> Tarif Desember 2026</span>
+            <span><i class="meta-dot"></i> Tarif Shopee Desember 2026</span>
+            <span><i class="meta-dot"></i> Format Laba Rugi</span>
             <span><i class="meta-dot"></i> Gratis &amp; Tanpa Daftar</span>
-            <span><i class="meta-dot"></i> Bisa Ubah Semua Asumsi</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MAIN CALCULATOR -->
-    <section class="calc-section">
+    <!-- STEP 1: SCENARIO INPUTS -->
+    <section class="scenario-section">
       <div class="container">
-        <div class="calc-grid">
-
-          <!-- LEFT: DATA TOKO ANDA -->
-          <div class="input-card">
-            <div class="card-kicker">
-              <span>Data Toko Anda</span>
+        <div class="scenario-card">
+          <div class="scenario-top-bar">
+            <span class="card-kicker">1. Atur Skenario Toko Anda</span>
+            <div class="top-bar-controls">
+              <div class="mode-switch" role="radiogroup" aria-label="Mode perbandingan">
+                <button type="button" class="is-active" data-mode="full" role="radio" aria-checked="true">100% omzet</button>
+                <button type="button" data-mode="partial" role="radio" aria-checked="false">Sebagian porsi</button>
+              </div>
               <button type="button" class="reset-btn" id="resetBtn">Kembalikan default</button>
             </div>
+          </div>
 
-            <!-- 1. Omzet per bulan -->
-            <div class="field-group">
+          <!-- Row 1: Omzet + HPP -->
+          <div class="inputs-row-1">
+            <div>
               <div class="field-row-top">
                 <label class="field-label" for="revenueInput">Omzet kotor per bulan</label>
                 <div class="inline-number-box">
                   <span class="unit">Rp</span>
-                  <input type="text" id="revenueInput" class="tabular" inputmode="numeric" value="150.000.000" aria-label="Omzet kotor per bulan dalam rupiah" />
+                  <input type="text" id="revenueInput" class="tabular" inputmode="numeric" value="150.000.000" />
                 </div>
               </div>
               <input type="range" id="revenueSlider" class="range-slider" min="0" max="2000000000" step="10000000" value="150000000" aria-label="Atur omzet per bulan" />
-              <div class="preset-row" id="revenuePresets" aria-label="Pilihan cepat omzet">
+              <div class="preset-row" id="revenuePresets">
                 <button type="button" class="preset-pill" data-val="50000000">Rp50 jt</button>
                 <button type="button" class="preset-pill is-active" data-val="150000000">Rp150 jt</button>
                 <button type="button" class="preset-pill" data-val="300000000">Rp300 jt</button>
@@ -1729,144 +1722,200 @@
                 <button type="button" class="preset-pill" data-val="750000000">Rp750 jt</button>
                 <button type="button" class="preset-pill" data-val="1000000000">Rp1 M</button>
               </div>
-              <p class="field-help">Total nilai penjualan sebelum semua potongan marketplace atau biaya iklan.</p>
             </div>
 
-            <!-- 2. Porsi penjualan di website -->
-            <div class="field-group">
+            <div>
               <div class="field-row-top">
-                <label class="field-label" for="shareInput">Porsi penjualan yang dicoba lewat website</label>
+                <label class="field-label" for="hppInput">HPP / Modal barang</label>
                 <div class="inline-number-box inline-number-box--compact">
-                  <input type="number" id="shareInput" class="tabular" min="0" max="100" step="5" value="15" aria-label="Persentase porsi penjualan di website" />
+                  <input type="number" id="hppInput" class="tabular" min="0" max="95" step="1" value="50" />
                   <span class="unit">%</span>
                 </div>
               </div>
-              <input type="range" id="shareSlider" class="range-slider" min="0" max="100" step="5" value="15" aria-label="Atur porsi penjualan di website" />
-              <div class="preset-row" id="sharePresets" aria-label="Pilihan cepat porsi website">
+              <input type="range" id="hppSlider" class="range-slider" min="0" max="90" step="1" value="50" aria-label="Atur persentase HPP atau modal barang" />
+              <p class="field-help">Setara <strong id="hppRupiahPreview" class="tabular">Rp75.000.000</strong>/bulan dari omzet yang dibandingkan.</p>
+            </div>
+          </div>
+
+          <!-- Optional Partial Share Bar -->
+          <div class="partial-share-bar" id="partialShareBar">
+            <label class="field-label" for="shareInput">Porsi omzet yang ingin dibandingkan:</label>
+            <div class="partial-share-controls">
+              <div class="preset-row" id="sharePresets" style="margin-top: 0;">
                 <button type="button" class="preset-pill" data-val="10">10%</button>
                 <button type="button" class="preset-pill is-active" data-val="15">15%</button>
                 <button type="button" class="preset-pill" data-val="25">25%</button>
                 <button type="button" class="preset-pill" data-val="30">30%</button>
                 <button type="button" class="preset-pill" data-val="50">50%</button>
               </div>
-              <p class="field-help">Sisanya tetap jalan di marketplace — Anda tidak perlu menutup toko Shopee.</p>
-            </div>
-
-            <!-- 3. Kategori produk & Tipe toko -->
-            <div class="field-group">
-              <div class="two-col-fields">
-                <div class="field-stack">
-                  <label class="field-label" for="categorySelect">Kategori produk utama</label>
-                  <div class="select-wrap">
-                    <select id="categorySelect" class="custom-select">
-                      <option value="0">Handphone, laptop, komputer</option>
-                      <option value="1">Elektronik &amp; aksesoris</option>
-                      <option value="2" selected>Fashion &amp; pakaian</option>
-                      <option value="3">Kecantikan &amp; perawatan</option>
-                      <option value="4">Sepatu, tas, jam tangan</option>
-                      <option value="5">Makanan &amp; minuman</option>
-                      <option value="6">Kesehatan &amp; bayi</option>
-                      <option value="7">Perlengkapan rumah</option>
-                      <option value="8">Lainnya</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="field-stack">
-                  <span class="field-label" id="storeTypeLabel">Tipe toko</span>
-                  <div class="segmented" role="radiogroup" aria-labelledby="storeTypeLabel">
-                    <button type="button" class="is-active" data-store-type="nonMall" role="radio" aria-checked="true">Non-Mall</button>
-                    <button type="button" data-store-type="mall" role="radio" aria-checked="false">Mall</button>
-                  </div>
-                </div>
-              </div>
-              <div class="rate-strip" id="rateStrip">
-                <span>Admin <strong id="stripAdmin">10%</strong></span>
-                <span>Gratis Ongkir XTRA <strong id="stripOngkir">10,5%</strong></span>
-                <span class="rate-strip-note">Tarif tertinggi di kelompok ini</span>
+              <div class="inline-number-box inline-number-box--compact">
+                <input type="number" id="shareInput" class="tabular" min="5" max="100" step="5" value="15" />
+                <span class="unit">%</span>
               </div>
             </div>
+          </div>
 
-            <!-- 4. Rata-rata nilai pesanan -->
-            <div class="field-group" style="margin-bottom: 10px;">
-              <div class="field-row-top">
-                <label class="field-label" for="aovInput">Rata-rata nilai 1 pesanan</label>
-                <div class="inline-number-box">
-                  <span class="unit">Rp</span>
-                  <input type="text" id="aovInput" class="tabular" inputmode="numeric" value="150.000" aria-label="Rata-rata nilai satu pesanan" />
+          <!-- Row 2: Data Umum Toko (Kategori + AOV + Packing) -->
+          <div class="inputs-row-2">
+            <div class="field-stack">
+              <label class="field-label" for="categorySelect">Kategori produk utama</label>
+              <select id="categorySelect" class="custom-select">
+                <option value="0">Handphone, laptop, komputer</option>
+                <option value="1">Elektronik &amp; aksesoris</option>
+                <option value="2" selected>Fashion &amp; pakaian</option>
+                <option value="3">Kecantikan &amp; perawatan</option>
+                <option value="4">Sepatu, tas, jam tangan</option>
+                <option value="5">Makanan &amp; minuman</option>
+                <option value="6">Kesehatan &amp; bayi</option>
+                <option value="7">Perlengkapan rumah</option>
+                <option value="8">Lainnya</option>
+              </select>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="aovInput">Rata-rata nilai 1 pesanan</label>
+              <div class="full-number-box">
+                <span>Rp</span>
+                <input type="text" id="aovInput" class="tabular" inputmode="numeric" value="150.000" />
+              </div>
+              <p class="field-help" style="margin-top: 2px;">≈ <strong id="ordersPreview" class="tabular">1.000</strong> pesanan/bulan</p>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="feePacking">Biaya packing &amp; gudang</label>
+              <div class="full-number-box">
+                <span>Rp</span>
+                <input type="text" id="feePacking" class="tabular" inputmode="numeric" value="0" />
+              </div>
+              <p class="field-help" style="margin-top: 2px;">Per pesanan (sama di kedua kanal)</p>
+            </div>
+          </div>
+
+          <!-- Row 3: Two distinct channel panels — Shopee (Left) vs Website (Right) -->
+          <div class="channel-settings-grid">
+            <!-- LEFT: KHUSUS SHOPEE -->
+            <div class="channel-panel channel-panel--shopee">
+              <div class="channel-panel-head">
+                <span class="channel-panel-title">Pengaturan Khusus Shopee</span>
+                <span class="channel-chip">Skenario A</span>
+              </div>
+
+              <div class="field-stack">
+                <span class="field-label" id="storeTypeLabel">Tipe toko Shopee</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="storeTypeLabel">
+                  <button type="button" class="is-active" data-store-type="nonMall" role="radio" aria-checked="true">Non-Mall</button>
+                  <button type="button" data-store-type="mall" role="radio" aria-checked="false">Mall</button>
                 </div>
               </div>
-              <p class="field-help">Dipakai untuk menghitung jumlah pesanan, biaya proses Rp1.250/pesanan, dan batas maksimum potongan Promo/Mall.</p>
-            </div>
 
-            <hr class="divider" />
+              <div class="field-stack">
+                <label class="field-label" for="feeAdsShopee">Biaya iklan Shopee Ads</label>
+                <div class="full-number-box">
+                  <input type="number" id="feeAdsShopee" class="tabular" min="0" max="50" step="0.5" value="0" />
+                  <span>%</span>
+                </div>
+                <p class="field-help" style="margin-top: 2px;">Dari omzet Shopee (<strong id="adsShopeePreview" class="tabular">Rp0</strong>/bln)</p>
+              </div>
 
-            <!-- Accordion: Program opsional -->
-            <div class="accordion-block is-open" id="accPrograms">
-              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="panelPrograms">
-                <span class="accordion-title">Program opsional Shopee</span>
-                <span class="accordion-summary" id="programSummary">Gratis Ongkir · Promo XTRA</span>
-                <span class="accordion-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
-                </span>
-              </button>
-              <div class="accordion-panel" id="panelPrograms">
-                <label class="option-check is-checked" id="wrapGratisOngkir">
-                  <input type="checkbox" id="optGratisOngkir" checked />
-                  <div class="option-text">
-                    <strong>Gratis Ongkir XTRA</strong>
-                    <span>1,5% sampai 11% per pesanan selesai sesuai kategori. Bisa digabung dengan promo lain.</span>
-                  </div>
-                </label>
-                <label class="option-check" id="wrapLiveXtra">
-                  <input type="checkbox" id="optLiveXtra" />
-                  <div class="option-text">
-                    <strong>Shopee Live XTRA</strong>
-                    <span>3% (atau 2% jika ikut Promo XTRA), maks. Rp20.000/produk. Dihitung proporsional pada porsi penjualan yang dibandingkan.</span>
-                  </div>
-                </label>
-
-                <span class="radio-group-label" id="promoGroupLabel">Promo XTRA (pilih salah satu)</span>
-                <div class="promo-radio-grid" role="radiogroup" aria-labelledby="promoGroupLabel">
-                  <label class="promo-radio" data-promo="none">
-                    <input type="radio" name="promoXtra" value="none" />
-                    <span class="promo-radio-head"><i class="radio-dot"></i> Tidak ikut</span>
-                    <small>0% biaya promo</small>
+              <!-- Accordion 1: Program opsional Shopee -->
+              <details class="accordion-block" id="accPrograms" style="margin-top: 2px;">
+                <summary class="accordion-trigger">
+                  <span class="accordion-title" style="color: var(--text-ink);">Program opsional Shopee</span>
+                  <span class="accordion-summary" id="programSummary">Gratis Ongkir · Promo XTRA</span>
+                  <span class="accordion-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </span>
+                </summary>
+                <div class="accordion-panel" id="panelPrograms">
+                  <label class="option-check is-checked" id="wrapGratisOngkir">
+                    <input type="checkbox" id="optGratisOngkir" checked />
+                    <div>
+                      <strong>Gratis Ongkir XTRA</strong>
+                      <span>1,5%–11% sesuai kategori. Bisa digabung dengan promo lain.</span>
+                    </div>
                   </label>
-                  <label class="promo-radio is-selected" data-promo="xtra">
-                    <input type="radio" name="promoXtra" value="xtra" checked />
-                    <span class="promo-radio-head"><i class="radio-dot"></i> Promo XTRA</span>
-                    <small>4,5%, maks. Rp60 rb</small>
+                  <label class="option-check" id="wrapLiveXtra">
+                    <input type="checkbox" id="optLiveXtra" />
+                    <div>
+                      <strong>Shopee Live XTRA</strong>
+                      <span>3% (atau 2% jika ikut Promo XTRA), maks. Rp20.000/produk.</span>
+                    </div>
                   </label>
-                  <label class="promo-radio" data-promo="xtraPlus">
-                    <input type="radio" name="promoXtra" value="xtraPlus" />
-                    <span class="promo-radio-head"><i class="radio-dot"></i> Promo XTRA+</span>
-                    <small>6,5%, maks. Rp80 rb</small>
-                  </label>
+                  <span style="font-size: 11.5px; font-weight: 600; color: var(--text-slate); display: block; margin-top: 12px;">Promo XTRA (pilih salah satu)</span>
+                  <div class="promo-radio-grid" role="radiogroup" aria-label="Pilih Promo XTRA">
+                    <label class="promo-radio" data-promo="none">
+                      <input type="radio" name="promoXtra" value="none" />
+                      <span class="promo-radio-head"><i class="radio-dot"></i> Tidak</span>
+                      <small>0%</small>
+                    </label>
+                    <label class="promo-radio is-selected" data-promo="xtra">
+                      <input type="radio" name="promoXtra" value="xtra" checked />
+                      <span class="promo-radio-head"><i class="radio-dot"></i> XTRA</span>
+                      <small>4,5%</small>
+                    </label>
+                    <label class="promo-radio" data-promo="xtraPlus">
+                      <input type="radio" name="promoXtra" value="xtraPlus" />
+                      <span class="promo-radio-head"><i class="radio-dot"></i> XTRA+</span>
+                      <small>6,5%</small>
+                    </label>
+                  </div>
                 </div>
-              </div>
+              </details>
             </div>
 
-            <!-- Accordion: Sesuaikan asumsi -->
-            <div class="accordion-block" id="accAssumptions">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panelAssumptions">
-                <span class="accordion-title accordion-title--accent">Sesuaikan asumsi tarif</span>
-                <span class="accordion-summary">Opsional</span>
-                <span class="accordion-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
-                </span>
-              </button>
-              <div class="accordion-panel" id="panelAssumptions">
-                <div class="assumptions-grid">
+            <!-- RIGHT: KHUSUS WEBSITE SENDIRI -->
+            <div class="channel-panel channel-panel--website">
+              <div class="channel-panel-head">
+                <span class="channel-panel-title">Pengaturan Khusus Website Sendiri</span>
+                <span class="channel-chip">Khusus Website</span>
+              </div>
+
+              <div class="field-stack">
+                <label class="field-label" for="feeDiskonWeb">Diskon / promo khusus website</label>
+                <div class="full-number-box">
+                  <input type="number" id="feeDiskonWeb" class="tabular" min="0" max="50" step="1" value="0" />
+                  <span>%</span>
+                </div>
+                <div class="preset-row" id="diskonWebPresets" style="margin-top: 4px;">
+                  <button type="button" class="preset-pill is-active" data-val="0">0%</button>
+                  <button type="button" class="preset-pill" data-val="5">5%</button>
+                  <button type="button" class="preset-pill" data-val="10">10%</button>
+                  <button type="button" class="preset-pill" data-val="15">15%</button>
+                </div>
+                <p class="field-help" style="margin-top: 2px;">Insentif agar pembeli mau belanja di website (<strong id="diskonWebPreview" class="tabular">Rp0</strong>/bln)</p>
+              </div>
+
+              <div class="field-stack">
+                <label class="field-label" for="feeAdsWeb">Biaya iklan Meta / Google Ads</label>
+                <div class="full-number-box">
+                  <input type="number" id="feeAdsWeb" class="tabular" min="0" max="50" step="0.5" value="0" />
+                  <span>%</span>
+                </div>
+                <p class="field-help" style="margin-top: 2px;">Khusus datangkan trafik ke website (<strong id="adsWebPreview" class="tabular">Rp0</strong>/bln)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Sesuaikan asumsi tarif -->
+          <details class="accordion-block" id="accAssumptions" style="margin-top: 10px;">
+            <summary class="accordion-trigger">
+              <span class="accordion-title">Sesuaikan asumsi tarif</span>
+              <span class="accordion-summary">Opsional</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </summary>
+            <div class="accordion-panel" id="panelAssumptions">
+              <div class="adv-box">
+                <div class="ops-fields-grid">
                   <div class="mini-field">
                     <label for="feeAdmin">Biaya administrasi</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feeAdmin" class="tabular align-right" step="0.05" min="0" value="10" />
+                      <input type="number" id="feeAdmin" class="tabular align-right" min="0" max="30" step="0.05" value="10" />
                       <span>%</span>
                     </div>
                     <small>Sudah termasuk PPN</small>
@@ -1874,7 +1923,7 @@
                   <div class="mini-field">
                     <label for="feeOngkir">Gratis Ongkir XTRA</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feeOngkir" class="tabular align-right" step="0.1" min="0" value="10.5" />
+                      <input type="number" id="feeOngkir" class="tabular align-right" min="0" max="30" step="0.1" value="10.5" />
                       <span>%</span>
                     </div>
                     <small>Otomatis ikut kategori</small>
@@ -1882,7 +1931,7 @@
                   <div class="mini-field">
                     <label for="feePromo">Promo XTRA</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feePromo" class="tabular align-right" step="0.1" min="0" value="4.5" />
+                      <input type="number" id="feePromo" class="tabular align-right" min="0" max="30" step="0.1" value="4.5" />
                       <span>%</span>
                     </div>
                     <small>Maks. Rp60.000/produk</small>
@@ -1890,7 +1939,7 @@
                   <div class="mini-field">
                     <label for="feePromoPlus">Promo XTRA+</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feePromoPlus" class="tabular align-right" step="0.1" min="0" value="6.5" />
+                      <input type="number" id="feePromoPlus" class="tabular align-right" min="0" max="30" step="0.1" value="6.5" />
                       <span>%</span>
                     </div>
                     <small>Maks. Rp80.000/produk</small>
@@ -1898,7 +1947,7 @@
                   <div class="mini-field">
                     <label for="feeLive">Live XTRA</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feeLive" class="tabular align-right" step="0.1" min="0" value="3" />
+                      <input type="number" id="feeLive" class="tabular align-right" min="0" max="30" step="0.1" value="3" />
                       <span>%</span>
                     </div>
                     <small>Maks. Rp20.000/produk</small>
@@ -1906,7 +1955,7 @@
                   <div class="mini-field">
                     <label for="feeLivePromo">Live XTRA + promo</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feeLivePromo" class="tabular align-right" step="0.1" min="0" value="2" />
+                      <input type="number" id="feeLivePromo" class="tabular align-right" min="0" max="30" step="0.1" value="2" />
                       <span>%</span>
                     </div>
                     <small>Jika ikut Promo XTRA/+</small>
@@ -1922,7 +1971,7 @@
                   <div class="mini-field">
                     <label for="feePg">Payment gateway web</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feePg" class="tabular align-right" step="0.1" min="0" value="2.5" />
+                      <input type="number" id="feePg" class="tabular align-right" min="0" max="10" step="0.1" value="2.5" />
                       <span>%</span>
                     </div>
                     <small>Campuran QRIS &amp; kartu</small>
@@ -1938,7 +1987,7 @@
                   <div class="mini-field">
                     <label for="feeMallPay">Pembayaran Mall</label>
                     <div class="mini-input-box">
-                      <input type="number" id="feeMallPay" class="tabular align-right" step="0.1" min="0" value="1.8" />
+                      <input type="number" id="feeMallPay" class="tabular align-right" min="0" max="15" step="0.1" value="1.8" />
                       <span>%</span>
                     </div>
                     <small>Hanya aktif untuk Mall</small>
@@ -1954,264 +2003,190 @@
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- RIGHT: HASIL ESTIMASI (STICKY DARK CARD) -->
-          <aside class="result-card" aria-live="polite">
-            <div class="result-kicker">Hasil Estimasi</div>
-
-            <!-- Clear scope banner right at the top -->
-            <div class="scope-banner" id="scopeBanner">
-              Membandingkan <strong id="scopeShare">15%</strong> penjualan (<strong id="scopeValue" class="tabular">Rp22.500.000</strong> · <strong id="scopeOrders" class="tabular">150</strong> dari <span id="scopeTotalOrders" class="tabular">1.000</span> pesanan/bln) di Shopee vs website sendiri.
-            </div>
-
-            <div class="headline-metric">
-              <div class="headline-label" id="headlineLabel">Potensi Penghematan</div>
-              <div class="headline-value-row">
-                <div class="headline-value tabular" id="headlineValue">Rp4.250.000</div>
-                <span class="headline-unit">per bulan</span>
-              </div>
-              <p class="headline-sub" id="headlineSub">
-                Setara <strong class="tabular">Rp51.000.000/tahun</strong> — belum termasuk biaya iklan &amp; operasional.
-              </p>
-            </div>
-
-            <!-- Visual comparison bars -->
-            <div class="compare-bars">
-              <div>
-                <div class="bar-row-head">
-                  <span>Potongan Shopee</span>
-                  <strong class="tabular" id="barMpVal">Rp5.812.500</strong>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill bar-fill--mp" id="barMpFill" style="width: 100%;"></div>
-                </div>
-              </div>
-              <div>
-                <div class="bar-row-head">
-                  <span>Biaya website sendiri</span>
-                  <strong class="tabular" id="barWebVal">Rp1.562.500</strong>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill bar-fill--web" id="barWebFill" style="width: 27%;"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Human-friendly 2x2 metrics -->
-            <div class="metrics-grid">
-              <div class="metric-cell">
-                <div class="metric-cell-label">Pesanan dibandingkan</div>
-                <div class="metric-cell-value tabular" id="metricOrders">150</div>
-                <div class="metric-cell-sub tabular" id="metricOrdersSub">dari 1.000 pesanan/bln</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-cell-label" id="metricPerOrderLabel">Hemat per pesanan</div>
-                <div class="metric-cell-value tabular" id="metricPerOrder">Rp28.333</div>
-                <div class="metric-cell-sub">rata-rata selisih</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-cell-label">Total potongan Shopee</div>
-                <div class="metric-cell-value tabular" id="metricMpPct">25,8%</div>
-                <div class="metric-cell-sub">dari nilai yang dibandingkan</div>
-              </div>
-              <div class="metric-cell">
-                <div class="metric-cell-label">Total biaya website</div>
-                <div class="metric-cell-value tabular" id="metricWebPct">6,9%</div>
-                <div class="metric-cell-sub">termasuk biaya tetap</div>
-              </div>
-            </div>
-
-            <!-- Expandable live breakdown -->
-            <button type="button" class="breakdown-toggle" id="breakdownToggle" aria-expanded="false" aria-controls="breakdownPanel">
-              <span>Lihat rincian hitungan</span>
-              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="breakdown-panel" id="breakdownPanel">
-              <div class="bd-heading">Potongan Shopee</div>
-              <div id="bdShopeeRows"></div>
-              <div class="bd-heading">Biaya Website Sendiri</div>
-              <div id="bdWebRows"></div>
-            </div>
-
-            <!-- Plain-language break-even callout -->
-            <div class="breakeven-box" id="breakevenBox">
-              Kalau omzet toko Anda sudah di atas <strong class="tabular">Rp28.600.000/bulan</strong> (porsi website 15%), punya website mulai lebih hemat daripada Shopee.
-            </div>
-
-            <a href="#" class="cta-wa" id="waCta" target="_blank" rel="noopener noreferrer">
-              Kirim hasil ini via WhatsApp
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-
-            <p class="result-disclaimer">
-              Catatan: Estimasi perbandingan biaya kanal. Batas maksimum Promo/Live/Mall pada aturan Shopee dihitung per produk, namun kalkulator ini memakai rata-rata nilai per pesanan sebagai pendekatan cepat.
-            </p>
-          </aside>
-
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- ASSUMPTIONS & SCENARIOS -->
-    <section class="section-ice" id="asumsi">
+    <!-- STEP 2: SIDE-BY-SIDE LAPORAN KEUANGAN -->
+    <section class="pnl-section">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">
-            <span class="three-diamonds" aria-hidden="true">
-              <i class="diamond-dot diamond-dot--navy"></i>
-              <i class="diamond-dot diamond-dot--blue"></i>
-              <i class="diamond-dot diamond-dot--aqua"></i>
-            </span>
-            Asumsi Tarif
-          </div>
-          <h2>Dari mana angka ini?</h2>
-          <p>
-            Kami memakai tarif penjual Shopee Non-Mall dan Mall yang dipublikasikan, dengan mengambil tarif tertinggi di tiap kelompok kategori agar estimasi tetap aman. Semua angka bisa Anda ubah di bagian <strong>Sesuaikan asumsi tarif</strong>.
-          </p>
+        <div class="pnl-scope-note">
+          <span><strong>2. Perbandingan Laporan Laba Rugi</strong> — <span id="scopeText">Menghitung <strong>100% omzet (Rp150.000.000 · 1.000 pesanan/bulan)</strong></span></span>
+          <span style="font-size: 12px;">Tarif kategori: <strong id="stripCategoryRate">Admin 10% · Gratis Ongkir 10,5%</strong></span>
         </div>
 
+        <div class="pnl-grid">
+          <!-- LEFT COLUMN: SHOPEE -->
+          <article class="pnl-card pnl-card--shopee">
+            <div class="pnl-header">
+              <div>
+                <div class="pnl-tag">Skenario A · Marketplace</div>
+                <h2 class="pnl-title">Jika Jualan di Shopee</h2>
+              </div>
+              <span class="pnl-badge" id="shopeeBadge">Non-Mall</span>
+            </div>
+            <div class="pnl-body">
+              <div class="pnl-row is-revenue">
+                <span class="row-label">Omzet Penjualan</span>
+                <span class="row-val tabular" id="mpRev">Rp150.000.000</span>
+              </div>
+              <div class="pnl-row is-minus">
+                <span class="row-label">(−) HPP / Modal Barang <small class="row-sub" id="mpHppSub">50% dari omzet</small></span>
+                <span class="row-val tabular" id="mpHpp">−Rp75.000.000</span>
+              </div>
+
+              <div class="pnl-subtotal">
+                <span>= Laba Kotor <span class="sub-pct tabular" id="mpGrossPct">50,0%</span></span>
+                <span class="tabular" id="mpGross">Rp75.000.000</span>
+              </div>
+
+              <div class="pnl-group-heading">Biaya Kanal &amp; Operasional Shopee</div>
+              <div id="mpCostRows"></div>
+
+              <div class="pnl-spacer"></div>
+              <div class="pnl-total-cost">
+                <span>Total Biaya Shopee &amp; Ops (<span id="mpTotalCostPct" class="tabular">25,8%</span>)</span>
+                <span class="val-cost tabular" id="mpTotalCost">−Rp38.750.000</span>
+              </div>
+            </div>
+            <div class="pnl-footer">
+              <div class="profit-main-row">
+                <div class="profit-label">Profit Bersih / Bulan</div>
+                <div class="profit-value tabular" id="mpNetProfit">Rp36.250.000</div>
+              </div>
+              <div class="profit-meta">
+                <span>Setara <strong id="mpNetYear" class="tabular">Rp435.000.000</strong>/tahun</span>
+                <span class="margin-pill tabular" id="mpMargin">Margin 24,2%</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- RIGHT COLUMN: WEBSITE SENDIRI -->
+          <article class="pnl-card pnl-card--website">
+            <div class="pnl-header">
+              <div>
+                <div class="pnl-tag">Skenario B · Kanal Mandiri</div>
+                <h2 class="pnl-title">Jika di Website Sendiri</h2>
+              </div>
+              <span class="pnl-badge">Toko Resmi</span>
+            </div>
+            <div class="pnl-body">
+              <div class="pnl-row is-revenue">
+                <span class="row-label">Omzet Penjualan</span>
+                <span class="row-val tabular" id="webRev">Rp150.000.000</span>
+              </div>
+              <div class="pnl-row is-minus">
+                <span class="row-label">(−) HPP / Modal Barang <small class="row-sub" id="webHppSub">50% dari omzet</small></span>
+                <span class="row-val tabular" id="webHpp">−Rp75.000.000</span>
+              </div>
+
+              <div class="pnl-subtotal">
+                <span>= Laba Kotor <span class="sub-pct tabular" id="webGrossPct">50,0%</span></span>
+                <span class="tabular" id="webGross">Rp75.000.000</span>
+              </div>
+
+              <div class="pnl-group-heading">Biaya Kanal &amp; Operasional Website</div>
+              <div id="webCostRows"></div>
+
+              <div class="pnl-spacer"></div>
+              <div class="pnl-total-cost">
+                <span>Total Biaya Website &amp; Ops (<span id="webTotalCostPct" class="tabular">3,2%</span>)</span>
+                <span class="val-cost tabular" id="webTotalCost">−Rp4.750.000</span>
+              </div>
+            </div>
+            <div class="pnl-footer">
+              <div class="profit-main-row">
+                <div class="profit-label">Profit Bersih / Bulan</div>
+                <div class="profit-value tabular" id="webNetProfit">Rp70.250.000</div>
+              </div>
+              <div class="profit-meta">
+                <span>Setara <strong id="webNetYear" class="tabular">Rp843.000.000</strong>/tahun</span>
+                <span class="margin-pill tabular" id="webMargin">Margin 46,8%</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: RINGKASAN SELISIH PROFIT -->
+    <section class="verdict-section">
+      <div class="container">
+        <div class="verdict-card">
+          <div>
+            <div class="verdict-kicker" id="verdictKicker">3. Kesimpulan Perbandingan Profit</div>
+            <h2 class="verdict-title" id="verdictTitle">
+              Website sendiri berpotensi menyisakan profit <span class="hl tabular">Rp34.000.000/bulan lebih besar</span> (+22,7% margin) dibandingkan Shopee.
+            </h2>
+
+            <div class="verdict-bars">
+              <div>
+                <div class="v-bar-head">
+                  <span>Profit bersih di Shopee</span>
+                  <strong class="tabular" id="vBarMpVal">Rp36.250.000</strong>
+                </div>
+                <div class="v-bar-track">
+                  <div class="v-bar-fill--mp" id="vBarMpFill" style="width: 52%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="v-bar-head">
+                  <span>Profit bersih di Website sendiri</span>
+                  <strong class="tabular" id="vBarWebVal">Rp70.250.000</strong>
+                </div>
+                <div class="v-bar-track">
+                  <div class="v-bar-fill--web" id="vBarWebFill" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="verdict-breakeven" id="verdictBreakeven">
+              Kalau omzet toko Anda sudah di atas <strong class="tabular">Rp4.500.000/bulan</strong>, punya website sendiri mulai menghasilkan profit bersih lebih besar daripada Shopee.
+            </p>
+          </div>
+
+          <div class="verdict-actions">
+            <a href="#" class="cta-wa" id="waCta" target="_blank" rel="noopener noreferrer">
+              Kirim laporan ini via WhatsApp →
+            </a>
+            <a href="https://kanabaru.com/kontak/" class="btn-secondary">
+              Jadwalkan konsultasi 1 jam
+            </a>
+            <small>Belum termasuk ongkir, subsidi ongkir, retur, dan pajak penghasilan (PPh Pasal 22).</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASUMSI TARIF -->
+    <section class="section-ice">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dari mana tarif Shopee ini?</h2>
+          <p>Kami memakai tarif resmi penjual Shopee Non-Mall dan Mall (dicek Desember 2026) dengan tarif tertinggi di tiap kelompok kategori agar simulasi tetap aman.</p>
+        </div>
         <dl class="assumptions-table">
           <div class="assumption-row">
-            <dt>Biaya administrasi Non-Mall</dt>
-            <dd>2,5% sampai 10% per subkategori, sudah termasuk PPN. Kalkulator memakai tarif tertinggi di tiap kelompok.</dd>
-          </div>
-          <div class="assumption-row">
-            <dt>Biaya administrasi Shopee Mall</dt>
-            <dd>2,5% sampai 11,7% per subkategori, ditambah biaya pembayaran Mall 1,8% (maks. Rp50.000 per produk).</dd>
-          </div>
-          <div class="assumption-row">
-            <dt>Biaya proses pesanan</dt>
-            <dd>Rp1.250 per pesanan selesai di marketplace.</dd>
+            <dt>Biaya administrasi Shopee</dt>
+            <dd>Non-Mall: 2,5%–10% per subkategori. Mall: 2,5%–11,7% + biaya pembayaran Mall 1,8% (maks. Rp50.000/produk).</dd>
           </div>
           <div class="assumption-row">
             <dt>Gratis Ongkir XTRA</dt>
-            <dd>1,5% sampai 11% per produk ukuran biasa, opsional sejak 1 Desember 2026. Bisa digabung dengan promo mana pun.</dd>
+            <dd>1,5%–11% sesuai kategori (opsional sejak 1 Desember 2026). Bisa digabung dengan Promo XTRA.</dd>
           </div>
           <div class="assumption-row">
-            <dt>Promo XTRA dan Promo XTRA+</dt>
-            <dd>Pilih salah satu: 4,5% untuk Promo XTRA (maks. Rp60.000/produk) atau 6,5% untuk Promo XTRA+ (maks. Rp80.000/produk).</dd>
+            <dt>Promo XTRA / XTRA+ &amp; Live XTRA</dt>
+            <dd>Promo XTRA 4,5% (maks. Rp60 rb), Promo XTRA+ 6,5% (maks. Rp80 rb), Live XTRA 3% atau 2% jika ikut promo (maks. Rp20 rb).</dd>
           </div>
           <div class="assumption-row">
-            <dt>Shopee Live XTRA</dt>
-            <dd>3%, atau 2% jika ikut Promo XTRA, maksimal Rp20.000/produk. Dihitung proporsional pada porsi penjualan yang dibandingkan.</dd>
-          </div>
-          <div class="assumption-row">
-            <dt>Payment gateway website</dt>
-            <dd>2,5% sebagai asumsi campuran pembayaran QRIS dan kartu kredit/debit.</dd>
-          </div>
-          <div class="assumption-row">
-            <dt>Biaya bulanan website</dt>
-            <dd>Rp1.000.000/bulan sebagai asumsi hosting, pemeliharaan, dan alat pendukung toko online.</dd>
+            <dt>Biaya proses pesanan &amp; website</dt>
+            <dd>Shopee: Rp1.250/pesanan selesai. Website: payment gateway 2,5% + biaya bulanan Rp1.000.000 (bisa diubah di menu pengaturan).</dd>
           </div>
         </dl>
         <p class="source-line">
-          Tarif Shopee dicek Desember 2026. <a href="https://seller.shopee.co.id/edu/article/15965" target="_blank" rel="noopener noreferrer">Lihat halaman resmi Shopee →</a>
+          Sumber resmi: <a href="https://seller.shopee.co.id/edu/article/15965" target="_blank" rel="noopener noreferrer">Halaman Edukasi Penjual Shopee →</a>
         </p>
-
-        <!-- Clickable scenarios synced with defaults -->
-        <div class="scenarios-head">
-          <h3>Contoh tiga skenario</h3>
-          <p>Kategori Fashion &amp; pakaian (Non-Mall), rata-rata pesanan Rp150.000, porsi website 15%, ikut <strong>Gratis Ongkir XTRA (10,5%) + Promo XTRA (4,5%)</strong>. Klik untuk langsung mencoba.</p>
-        </div>
-        <div class="scenarios-grid">
-          <button type="button" class="scenario-card" data-load-omzet="100000000">
-            <span class="sc-omzet">Omzet Rp100.000.000/bln</span>
-            <span class="sc-save tabular">Hemat Rp2.500.000</span>
-            <span class="sc-action">Muat skenario ini →</span>
-          </button>
-          <button type="button" class="scenario-card" data-load-omzet="750000000">
-            <span class="sc-omzet">Omzet Rp750.000.000/bln</span>
-            <span class="sc-save tabular">Hemat Rp25.250.000</span>
-            <span class="sc-action">Muat skenario ini →</span>
-          </button>
-          <button type="button" class="scenario-card" data-load-omzet="2000000000">
-            <span class="sc-omzet">Omzet Rp2.000.000.000/bln</span>
-            <span class="sc-save tabular">Hemat Rp69.000.000</span>
-            <span class="sc-action">Muat skenario ini →</span>
-          </button>
-        </div>
-
-        <div class="not-counted-box">
-          <h3>Yang belum dihitung dalam estimasi ini</h3>
-          <ul class="not-counted-grid">
-            <li>Iklan di marketplace maupun di Meta dan Google</li>
-            <li>Ongkir dan subsidi ongkir dari toko sendiri</li>
-            <li>Biaya packing, gudang, dan pengiriman</li>
-            <li>Layanan pelanggan dan penanganan retur</li>
-            <li>Pajak penghasilan, termasuk PPh Pasal 22</li>
-          </ul>
-          <p>Marketplace tetap sangat berguna untuk penemuan produk dan kepercayaan pembeli baru. Kalkulator ini membandingkan biaya kanal, bukan menyarankan Anda menutup toko marketplace.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section-plain" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">
-            <span class="three-diamonds" aria-hidden="true">
-              <i class="diamond-dot diamond-dot--navy"></i>
-              <i class="diamond-dot diamond-dot--blue"></i>
-              <i class="diamond-dot diamond-dot--aqua"></i>
-            </span>
-            Pertanyaan
-          </div>
-          <h2>Yang sering ditanyakan.</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>Apakah toko online sendiri bebas biaya?</summary>
-            <p>Tidak. Tetap ada biaya payment gateway (asumsi 2,5%) dan biaya bulanan website (asumsi Rp1.000.000). Yang hilang adalah potongan admin marketplace, biaya proses pesanan, dan biaya program opsional Shopee.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Apakah saya harus menutup toko Shopee?</summary>
-            <p>Tidak perlu. Strategi paling aman adalah memakai marketplace untuk penemuan pembeli baru, lalu memakai website sendiri untuk menjaga margin, menyimpan nomor WhatsApp pembeli, dan mendorong pembelian ulang.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Apakah semua penjualan harus langsung pindah ke website?</summary>
-            <p>Tidak. Banyak brand memulainya dengan memindahkan 10% sampai 30% penjualan lebih dulu secara bertahap.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Apakah kalkulator ini bisa untuk Shopee Mall?</summary>
-            <p>Bisa. Pilih <strong>Mall</strong> pada tombol Tipe toko, maka tarif administrasi Mall dan biaya pembayaran Mall 1,8% (maks. Rp50.000/produk) otomatis diterapkan.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Kenapa hasilnya bisa minus (Tambahan biaya)?</summary>
-            <p>Karena website memiliki komponen biaya tetap bulanan. Jika omzet yang dibandingkan masih kecil, biaya tetap tersebut bisa lebih besar daripada potongan marketplace yang dihemat.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Apakah angka ini termasuk PPN dan pajak penghasilan?</summary>
-            <p>Biaya admin Shopee sudah termasuk PPN. PPh Pasal 22 tidak dimasukkan karena merupakan kewajiban pajak yang berlaku di kanal penjualan mana pun.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- BOTTOM CTA -->
-    <section class="cta-banner">
-      <div class="container cta-banner-inner">
-        <div>
-          <div class="eyebrow" style="color: var(--brand-aqua);">
-            Langkah Awal
-          </div>
-          <h2>Bawa angka ini ke konsultasi 1 jam.</h2>
-          <p>Kami cek asumsi Anda, hitung ulang dengan data toko asli, lalu tunjukkan langkah yang paling masuk akal untuk bisnis Anda.</p>
-        </div>
-        <div class="cta-actions">
-          <div class="cta-buttons">
-            <a href="#" class="cta-wa" id="waCtaBottom" style="width: auto;" target="_blank" rel="noopener noreferrer">Kirim hasil via WhatsApp →</a>
-            <a href="https://kanabaru.com/kontak/" class="btn-ghost-dark">Isi form konsultasi</a>
-          </div>
-          <small>Tanpa komitmen, dan hasil hitungan menjadi milik Anda.</small>
-        </div>
       </div>
     </section>
   </main>
@@ -2220,9 +2195,8 @@
     <div class="container footer-inner">
       <span>© 2026 Kanabaru · Commerce Growth Partner · Malang, Indonesia</span>
       <div class="footer-links">
-        <a href="index.html">Beranda</a>
-        <a href="https://kanabaru.com/tentang/">Tentang</a>
-        <a href="https://kanabaru.com/artikel/">Artikel</a>
+        <a href="https://kanabaru.com/">Beranda</a>
+        <a href="./">Kalkulator</a>
         <a href="https://kanabaru.com/kontak/">Kontak</a>
       </div>
     </div>
@@ -2242,50 +2216,46 @@
         { name: 'Lainnya', nonMallAdmin: 9.5, mallAdmin: 7.7, ongkir: 9.5 }
       ];
 
-      const DEFAULTS = {
-        revenue: 150000000,
-        share: 15,
-        categoryIdx: 2,
-        storeType: 'nonMall',
-        aov: 150000,
-        gratisOngkir: true,
-        liveXtra: false,
-        promo: 'xtra',
-        feePromo: 4.5,
-        feePromoPlus: 6.5,
-        feeLive: 3,
-        feeLivePromo: 2,
-        feeProcess: 1250,
-        feePg: 2.5,
-        feeWebsite: 1000000,
-        feeMallPay: 1.8,
-        feeMallCap: 50000,
+      const CONSTANTS = {
+        promoXtraPct: 4.5,
         promoXtraCap: 60000,
+        promoPlusPct: 6.5,
         promoPlusCap: 80000,
-        liveCap: 20000
+        livePct: 3,
+        liveWithPromoPct: 2,
+        liveCap: 20000,
+        processFee: 1250,
+        mallPayPct: 1.8,
+        mallPayCap: 50000
       };
 
       const state = {
-        revenue: DEFAULTS.revenue,
-        share: DEFAULTS.share,
-        categoryIdx: DEFAULTS.categoryIdx,
-        storeType: DEFAULTS.storeType,
-        aov: DEFAULTS.aov
+        revenue: 150000000,
+        hppPct: 50,
+        mode: 'full',
+        share: 15,
+        categoryIdx: 2,
+        storeType: 'nonMall',
+        aov: 150000
       };
 
-      // DOM elements
       const $ = (id) => document.getElementById(id);
       const revenueInput = $('revenueInput');
       const revenueSlider = $('revenueSlider');
+      const hppInput = $('hppInput');
+      const hppSlider = $('hppSlider');
       const shareInput = $('shareInput');
-      const shareSlider = $('shareSlider');
       const categorySelect = $('categorySelect');
       const aovInput = $('aovInput');
+
       const optGratisOngkir = $('optGratisOngkir');
       const optLiveXtra = $('optLiveXtra');
-      const wrapGratisOngkir = $('wrapGratisOngkir');
-      const wrapLiveXtra = $('wrapLiveXtra');
-
+      const feeAdsShopee = $('feeAdsShopee');
+      const feeDiskonWeb = $('feeDiskonWeb');
+      const feeAdsWeb = $('feeAdsWeb');
+      const feePacking = $('feePacking');
+      const feePg = $('feePg');
+      const feeWebsite = $('feeWebsite');
       const feeAdmin = $('feeAdmin');
       const feeOngkir = $('feeOngkir');
       const feePromo = $('feePromo');
@@ -2293,15 +2263,14 @@
       const feeLive = $('feeLive');
       const feeLivePromo = $('feeLivePromo');
       const feeProcess = $('feeProcess');
-      const feePg = $('feePg');
-      const feeWebsite = $('feeWebsite');
       const feeMallPay = $('feeMallPay');
       const feeMallCap = $('feeMallCap');
 
-      const formatIdr = (num) => 'Rp' + Math.round(num).toLocaleString('id-ID');
-      const formatNum = (num) => Math.round(num).toLocaleString('id-ID');
-      const formatPct = (num) => num.toFixed(1).replace('.', ',') + '%';
-      const parseIdr = (str) => Math.max(0, parseInt(String(str).replace(/[^\d]/g, ''), 10) || 0);
+      const fmtIdr = (n) => 'Rp' + Math.round(Math.abs(n)).toLocaleString('id-ID');
+      const fmtSignedIdr = (n) => (n < 0 ? '−' : '') + fmtIdr(n);
+      const fmtNum = (n) => Math.round(n).toLocaleString('id-ID');
+      const fmtPct = (n) => n.toFixed(1).replace('.', ',') + '%';
+      const parseIdr = (s) => Math.max(0, parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0);
       const parseNum = (el) => Math.max(0, parseFloat(String(el.value).replace(',', '.')) || 0);
 
       function updateSliderFill(slider) {
@@ -2317,221 +2286,270 @@
         const adminVal = state.storeType === 'mall' ? cat.mallAdmin : cat.nonMallAdmin;
         feeAdmin.value = adminVal;
         feeOngkir.value = cat.ongkir;
-        $('stripAdmin').textContent = String(adminVal).replace('.', ',') + '%';
-        $('stripOngkir').textContent = String(cat.ongkir).replace('.', ',') + '%';
+        $('stripCategoryRate').textContent =
+          'Admin ' + String(adminVal).replace('.', ',') + '% · Gratis Ongkir ' + String(cat.ongkir).replace('.', ',') + '%';
       }
 
       function getSelectedPromo() {
-        const checked = document.querySelector('input[name="promoXtra"]:checked');
-        return checked ? checked.value : 'none';
+        const el = document.querySelector('input[name="promoXtra"]:checked');
+        return el ? el.value : 'none';
       }
 
-      function syncPresetButtons(containerId, currentVal) {
-        const btns = document.querySelectorAll('#' + containerId + ' .preset-pill');
-        btns.forEach((btn) => {
-          btn.classList.toggle('is-active', Number(btn.dataset.val) === Number(currentVal));
+      function syncPresetButtons(id, val) {
+        document.querySelectorAll('#' + id + ' .preset-pill').forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.val) === Number(val));
         });
       }
 
-      function calculate() {
-        const rev = state.revenue;
-        const sharePct = Math.min(100, Math.max(0, state.share));
-        const aov = Math.max(1000, state.aov || DEFAULTS.aov);
-        const promo = getSelectedPromo();
-        const isMall = state.storeType === 'mall';
+      function renderCostRow(label, sub, amount) {
+        return (
+          '<div class="pnl-row is-minus">' +
+            '<span class="row-label">' + label + (sub ? '<small class="row-sub">' + sub + '</small>' : '') + '</span>' +
+            '<span class="row-val tabular">−' + fmtIdr(amount) + '</span>' +
+          '</div>'
+        );
+      }
 
-        const shiftedRevenue = rev * (sharePct / 100);
-        const totalOrders = rev > 0 ? rev / aov : 0;
-        const shiftedOrders = shiftedRevenue > 0 ? shiftedRevenue / aov : 0;
+      function calculate() {
+        const activeShare = state.mode === 'full' ? 100 : Math.min(100, Math.max(0, state.share));
+        const rev = state.revenue * (activeShare / 100);
+        const aov = Math.max(1000, state.aov || 150000);
+        const orders = rev > 0 ? rev / aov : 0;
+        const hppPct = Math.min(95, Math.max(0, state.hppPct));
+        const hppVal = rev * (hppPct / 100);
+        const grossProfit = rev - hppVal;
+        const grossPct = rev > 0 ? (grossProfit / rev) * 100 : 0;
+
+        const cat = CATEGORIES[state.categoryIdx];
+        const isMall = state.storeType === 'mall';
+        const promo = getSelectedPromo();
 
         const adminPct = parseNum(feeAdmin);
         const ongkirPct = parseNum(feeOngkir);
-        const promoPctVal = promo === 'xtra' ? parseNum(feePromo) : promo === 'xtraPlus' ? parseNum(feePromoPlus) : 0;
-        const promoCap = promo === 'xtra' ? DEFAULTS.promoXtraCap : promo === 'xtraPlus' ? DEFAULTS.promoPlusCap : Infinity;
-        const livePctVal = optLiveXtra.checked ? (promo !== 'none' ? parseNum(feeLivePromo) : parseNum(feeLive)) : 0;
+        const promoPct = promo === 'xtra' ? parseNum(feePromo) : promo === 'xtraPlus' ? parseNum(feePromoPlus) : 0;
+        const promoCap = promo === 'xtra' ? CONSTANTS.promoXtraCap : promo === 'xtraPlus' ? CONSTANTS.promoPlusCap : Infinity;
+        const livePct = optLiveXtra.checked ? (promo !== 'none' ? parseNum(feeLivePromo) : parseNum(feeLive)) : 0;
         const processFee = parseIdr(feeProcess.value);
+        const mallPayPct = parseNum(feeMallPay);
+        const mallPayCap = parseIdr(feeMallCap.value);
+
+        const adsShopeePct = parseNum(feeAdsShopee);
+        const diskonWebPct = Math.min(50, parseNum(feeDiskonWeb));
+        const adsWebPct = parseNum(feeAdsWeb);
+        const packingPerOrder = parseIdr(feePacking.value);
         const pgPct = parseNum(feePg);
         const webMonthly = parseIdr(feeWebsite.value);
-        const mallPayPct = isMall ? parseNum(feeMallPay) : 0;
-        const mallPayCap = isMall ? parseIdr(feeMallCap.value) : Infinity;
 
-        // Per-order capped components
-        const perOrderAdmin = aov * (adminPct / 100);
-        const perOrderOngkir = optGratisOngkir.checked ? aov * (ongkirPct / 100) : 0;
-        const perOrderPromo = promo !== 'none' ? Math.min(aov * (promoPctVal / 100), promoCap) : 0;
-        const perOrderLive = optLiveXtra.checked ? Math.min(aov * (livePctVal / 100), DEFAULTS.liveCap) : 0;
-        const perOrderMallPay = isMall ? Math.min(aov * (mallPayPct / 100), mallPayCap) : 0;
+        // Shopee costs
+        const mpAdmin = rev * (adminPct / 100);
+        const mpOngkir = optGratisOngkir.checked ? rev * (ongkirPct / 100) : 0;
+        const mpPromo = promo !== 'none' ? Math.min(aov * (promoPct / 100), promoCap) * orders : 0;
+        const mpLive = optLiveXtra.checked ? Math.min(aov * (livePct / 100), CONSTANTS.liveCap) * orders : 0;
+        const mpMallPay = isMall ? Math.min(aov * (mallPayPct / 100), mallPayCap) * orders : 0;
+        const mpProcess = processFee * orders;
+        const mpAds = rev * (adsShopeePct / 100);
+        const mpPacking = packingPerOrder * orders;
+        const mpTotalCost = mpAdmin + mpOngkir + mpPromo + mpLive + mpMallPay + mpProcess + mpAds + mpPacking;
+        const mpNet = grossProfit - mpTotalCost;
+        const mpMargin = rev > 0 ? (mpNet / rev) * 100 : 0;
+        const mpCostPct = rev > 0 ? (mpTotalCost / rev) * 100 : 0;
 
-        const mpAdminTotal = perOrderAdmin * shiftedOrders;
-        const mpOngkirTotal = perOrderOngkir * shiftedOrders;
-        const mpPromoTotal = perOrderPromo * shiftedOrders;
-        const mpLiveTotal = perOrderLive * shiftedOrders;
-        const mpMallPayTotal = perOrderMallPay * shiftedOrders;
-        const mpProcessTotal = processFee * shiftedOrders;
+        // Website costs (payment gateway calculated on net paid after website discount)
+        const webDiscount = rev * (diskonWebPct / 100);
+        const webNetPaid = Math.max(0, rev - webDiscount);
+        const webPg = webNetPaid * (pgPct / 100);
+        const webAds = rev * (adsWebPct / 100);
+        const webPacking = packingPerOrder * orders;
+        const webTotalCost = webDiscount + webPg + webMonthly + webAds + webPacking;
+        const webNet = grossProfit - webTotalCost;
+        const webMargin = rev > 0 ? (webNet / rev) * 100 : 0;
+        const webCostPct = rev > 0 ? (webTotalCost / rev) * 100 : 0;
 
-        const mpTotal = mpAdminTotal + mpOngkirTotal + mpPromoTotal + mpLiveTotal + mpMallPayTotal + mpProcessTotal;
+        const profitDiff = webNet - mpNet;
+        const marginDiff = webMargin - mpMargin;
+        const webWins = profitDiff >= 0;
 
-        const webPgTotal = shiftedRevenue * (pgPct / 100);
-        const webTotal = webPgTotal + webMonthly;
+        // Break-even omzet (so website net >= shopee net)
+        const mpVarRate = (mpAdmin + mpOngkir + mpPromo + mpLive + mpMallPay + mpProcess + mpAds + mpPacking) / (rev || 1);
+        const webVarRate = (webDiscount + webPg + webAds + webPacking) / (rev || 1);
+        const netVarSavingRate = mpVarRate - webVarRate;
+        const breakEvenOmzet = rev > 0 && netVarSavingRate > 0 ? webMonthly / netVarSavingRate : null;
 
-        const diff = mpTotal - webTotal;
-        const isSaving = diff >= 0;
-        const absDiff = Math.abs(diff);
+        // Update previews & scope
+        $('hppRupiahPreview').textContent = fmtIdr(hppVal);
+        $('ordersPreview').textContent = fmtNum(orders);
+        $('adsShopeePreview').textContent = fmtIdr(mpAds);
+        $('diskonWebPreview').textContent = fmtIdr(webDiscount);
+        $('adsWebPreview').textContent = fmtIdr(webAds);
+        syncPresetButtons('diskonWebPresets', diskonWebPct);
+        $('scopeText').innerHTML =
+          state.mode === 'full'
+            ? 'Menghitung <strong>100% omzet (' + fmtIdr(rev) + ' · ' + fmtNum(orders) + ' pesanan/bulan)</strong>'
+            : 'Menghitung porsi <strong>' + activeShare + '% (' + fmtIdr(rev) + ' dari ' + fmtIdr(state.revenue) + ' · ' + fmtNum(orders) + ' pesanan/bulan)</strong>';
+        $('shopeeBadge').textContent = isMall ? 'Shopee Mall' : 'Non-Mall';
 
-        const mpEffPct = shiftedRevenue > 0 ? (mpTotal / shiftedRevenue) * 100 : 0;
-        const webEffPct = shiftedRevenue > 0 ? (webTotal / shiftedRevenue) * 100 : 0;
-        const diffPerOrder = shiftedOrders > 0 ? diff / shiftedOrders : 0;
+        // Summary label in accordion 1
+        const progNames = [];
+        if (optGratisOngkir.checked) progNames.push('Gratis Ongkir');
+        if (optLiveXtra.checked) progNames.push('Live XTRA');
+        if (promo === 'xtra') progNames.push('Promo XTRA');
+        if (promo === 'xtraPlus') progNames.push('Promo XTRA+');
+        $('programSummary').textContent = progNames.length ? progNames.join(' · ') : 'Tidak ada program';
 
-        // Variable marginal saving per Rp1 of shifted revenue
-        const mpVarRate = (perOrderAdmin + perOrderOngkir + perOrderPromo + perOrderLive + perOrderMallPay + processFee) / aov;
-        const webVarRate = pgPct / 100;
-        const netVarRate = mpVarRate - webVarRate;
-        const breakEvenRev = sharePct > 0 && netVarRate > 0 ? webMonthly / ((sharePct / 100) * netVarRate) : null;
+        $('wrapGratisOngkir').classList.toggle('is-checked', optGratisOngkir.checked);
+        $('wrapLiveXtra').classList.toggle('is-checked', optLiveXtra.checked);
 
-        // Program summary text
-        const progLabels = [];
-        if (optGratisOngkir.checked) progLabels.push('Gratis Ongkir');
-        if (optLiveXtra.checked) progLabels.push('Live XTRA');
-        if (promo === 'xtra') progLabels.push('Promo XTRA');
-        if (promo === 'xtraPlus') progLabels.push('Promo XTRA+');
-        $('programSummary').textContent = progLabels.length ? progLabels.join(' · ') : 'Tidak ada program';
+        // Render Shopee column
+        $('mpRev').textContent = fmtIdr(rev);
+        $('mpHppSub').textContent = hppPct + '% dari omzet';
+        $('mpHpp').textContent = '−' + fmtIdr(hppVal);
+        $('mpGross').textContent = fmtIdr(grossProfit);
+        $('mpGrossPct').textContent = fmtPct(grossPct);
 
-        // Checkbox visual states
-        wrapGratisOngkir.classList.toggle('is-checked', optGratisOngkir.checked);
-        wrapLiveXtra.classList.toggle('is-checked', optLiveXtra.checked);
+        let mpRowsHtml = '';
+        mpRowsHtml += renderCostRow('Biaya admin Shopee', String(adminPct).replace('.', ',') + '% (termasuk PPN)', mpAdmin);
+        if (optGratisOngkir.checked) mpRowsHtml += renderCostRow('Gratis Ongkir XTRA', String(ongkirPct).replace('.', ',') + '% sesuai kategori', mpOngkir);
+        if (promo !== 'none') mpRowsHtml += renderCostRow(promo === 'xtra' ? 'Promo XTRA' : 'Promo XTRA+', String(promoPct).replace('.', ',') + '% (maks. ' + fmtIdr(promoCap) + '/produk)', mpPromo);
+        if (optLiveXtra.checked) mpRowsHtml += renderCostRow('Shopee Live XTRA', String(livePct).replace('.', ',') + '% (maks. Rp20 rb/produk)', mpLive);
+        if (isMall) mpRowsHtml += renderCostRow('Biaya pembayaran Mall', String(mallPayPct).replace('.', ',') + '% (maks. ' + fmtIdr(mallPayCap) + '/produk)', mpMallPay);
+        mpRowsHtml += renderCostRow('Biaya proses pesanan', fmtNum(orders) + ' pesanan × ' + fmtIdr(processFee), mpProcess);
+        mpRowsHtml += renderCostRow('Iklan Shopee Ads', String(adsShopeePct).replace('.', ',') + '% dari omzet', mpAds);
+        if (mpPacking > 0) mpRowsHtml += renderCostRow('Packing & gudang', fmtNum(orders) + ' pesanan × ' + fmtIdr(packingPerOrder), mpPacking);
+        $('mpCostRows').innerHTML = mpRowsHtml;
 
-        // Update scope banner
-        $('scopeShare').textContent = sharePct + '%';
-        $('scopeValue').textContent = formatIdr(shiftedRevenue);
-        $('scopeOrders').textContent = formatNum(shiftedOrders);
-        $('scopeTotalOrders').textContent = formatNum(totalOrders);
+        $('mpTotalCostPct').textContent = fmtPct(mpCostPct);
+        $('mpTotalCost').textContent = '−' + fmtIdr(mpTotalCost);
+        $('mpNetProfit').textContent = fmtSignedIdr(mpNet);
+        $('mpNetProfit').classList.toggle('is-negative', mpNet < 0);
+        $('mpNetYear').textContent = fmtSignedIdr(mpNet * 12);
+        $('mpMargin').textContent = 'Margin ' + fmtPct(mpMargin);
 
-        // Update headline
-        const headlineLabel = $('headlineLabel');
-        const headlineValue = $('headlineValue');
-        headlineLabel.textContent = isSaving ? 'Potensi Penghematan' : 'Tambahan Biaya';
-        headlineLabel.classList.toggle('is-cost', !isSaving);
-        headlineValue.textContent = formatIdr(absDiff);
-        headlineValue.classList.toggle('is-cost', !isSaving);
+        // Render Website column
+        $('webRev').textContent = fmtIdr(rev);
+        $('webHppSub').textContent = hppPct + '% dari omzet';
+        $('webHpp').textContent = '−' + fmtIdr(hppVal);
+        $('webGross').textContent = fmtIdr(grossProfit);
+        $('webGrossPct').textContent = fmtPct(grossPct);
 
-        $('headlineSub').innerHTML =
-          'Setara <strong class="tabular">' + formatIdr(absDiff * 12) + '/tahun</strong> — belum termasuk biaya iklan &amp; operasional.';
+        let webRowsHtml = '';
+        webRowsHtml += renderCostRow('Diskon / promo website', String(diskonWebPct).replace('.', ',') + '% dari omzet', webDiscount);
+        webRowsHtml += renderCostRow('Payment gateway', String(pgPct).replace('.', ',') + '% (campuran QRIS & kartu)', webPg);
+        webRowsHtml += renderCostRow('Biaya bulanan website', 'Hosting & pemeliharaan', webMonthly);
+        webRowsHtml += renderCostRow('Iklan Meta / Google Ads', String(adsWebPct).replace('.', ',') + '% dari omzet', webAds);
+        if (webPacking > 0) webRowsHtml += renderCostRow('Packing & gudang', fmtNum(orders) + ' pesanan × ' + fmtIdr(packingPerOrder), webPacking);
+        $('webCostRows').innerHTML = webRowsHtml;
 
-        // Comparison bars
-        const maxBar = Math.max(mpTotal, webTotal, 1);
-        $('barMpVal').textContent = formatIdr(mpTotal);
-        $('barWebVal').textContent = formatIdr(webTotal);
-        $('barMpFill').style.width = (mpTotal / maxBar) * 100 + '%';
-        $('barWebFill').style.width = (webTotal / maxBar) * 100 + '%';
+        $('webTotalCostPct').textContent = fmtPct(webCostPct);
+        $('webTotalCost').textContent = '−' + fmtIdr(webTotalCost);
+        $('webNetProfit').textContent = fmtSignedIdr(webNet);
+        $('webNetProfit').classList.toggle('is-negative', webNet < 0);
+        $('webNetYear').textContent = fmtSignedIdr(webNet * 12);
+        $('webMargin').textContent = 'Margin ' + fmtPct(webMargin);
 
-        // 2x2 metrics
-        $('metricOrders').textContent = formatNum(shiftedOrders);
-        $('metricOrdersSub').textContent = 'dari ' + formatNum(totalOrders) + ' pesanan/bln';
-        $('metricPerOrderLabel').textContent = isSaving ? 'Hemat per pesanan' : 'Tambahan per pesanan';
-        $('metricPerOrder').textContent = shiftedOrders > 0 ? (diffPerOrder < 0 ? '−' : '') + formatIdr(Math.abs(diffPerOrder)) : 'Rp0';
-        $('metricMpPct').textContent = formatPct(mpEffPct);
-        $('metricWebPct').textContent = formatPct(webEffPct);
+        // Render Verdict
+        const vKicker = $('verdictKicker');
+        const vTitle = $('verdictTitle');
+        vKicker.classList.toggle('is-cost', !webWins);
+        vKicker.textContent = webWins ? '3. Kesimpulan — Website Lebih Menguntungkan' : '3. Kesimpulan — Shopee Masih Lebih Hemat';
 
-        // Breakdown rows
-        const shopeeRows = [
-          ['Biaya admin (' + String(adminPct).replace('.', ',') + '%)', mpAdminTotal]
-        ];
-        if (optGratisOngkir.checked) shopeeRows.push(['Gratis Ongkir XTRA (' + String(ongkirPct).replace('.', ',') + '%)', mpOngkirTotal]);
-        if (promo !== 'none') shopeeRows.push([(promo === 'xtra' ? 'Promo XTRA' : 'Promo XTRA+') + ' (' + String(promoPctVal).replace('.', ',') + '%)', mpPromoTotal]);
-        if (optLiveXtra.checked) shopeeRows.push(['Shopee Live XTRA (' + String(livePctVal).replace('.', ',') + '%)', mpLiveTotal]);
-        if (isMall) shopeeRows.push(['Pembayaran Mall (' + String(mallPayPct).replace('.', ',') + '%)', mpMallPayTotal]);
-        shopeeRows.push(['Biaya proses (' + formatNum(shiftedOrders) + ' × ' + formatIdr(processFee) + ')', mpProcessTotal]);
-
-        $('bdShopeeRows').innerHTML = shopeeRows.map(([k, v]) =>
-          '<div class="bd-row"><span>' + k + '</span><span class="tabular">' + formatIdr(v) + '</span></div>'
-        ).join('') + '<div class="bd-row is-total"><span>Total potongan Shopee</span><span class="tabular">' + formatIdr(mpTotal) + '</span></div>';
-
-        $('bdWebRows').innerHTML = [
-          ['Payment gateway (' + String(pgPct).replace('.', ',') + '%)', webPgTotal],
-          ['Biaya bulanan website', webMonthly]
-        ].map(([k, v]) =>
-          '<div class="bd-row"><span>' + k + '</span><span class="tabular">' + formatIdr(v) + '</span></div>'
-        ).join('') + '<div class="bd-row is-total"><span>Total biaya website</span><span class="tabular">' + formatIdr(webTotal) + '</span></div>';
-
-        // Break-even plain message
-        const beBox = $('breakevenBox');
-        if (sharePct === 0) {
-          beBox.innerHTML = 'Porsi website masih <strong>0%</strong>. Pilih <strong>10%–30%</strong> di sebelah kiri untuk melihat perbandingan biaya.';
-        } else if (breakEvenRev === null) {
-          beBox.innerHTML = 'Dengan asumsi saat ini, biaya variabel website tidak lebih rendah dari potongan marketplace.';
+        if (webWins) {
+          vTitle.innerHTML =
+            'Website sendiri berpotensi menyisakan profit <span class="hl tabular">' + fmtIdr(profitDiff) + '/bulan lebih besar</span> (+' + fmtPct(marginDiff) + ' margin) — setara <span class="hl tabular">' + fmtIdr(profitDiff * 12) + '/tahun</span>.';
         } else {
-          const roundedBE = Math.ceil(breakEvenRev / 100000) * 100000;
-          beBox.innerHTML =
-            'Kalau omzet toko Anda sudah di atas <strong class="tabular">' + formatIdr(roundedBE) + '/bulan</strong> (porsi website ' + sharePct + '%), punya website mulai lebih hemat daripada Shopee.';
+          vTitle.innerHTML =
+            'Dengan skenario ini, profit bersih di Website <span class="hl-cost tabular">' + fmtIdr(Math.abs(profitDiff)) + '/bulan lebih rendah</span> (' + fmtPct(marginDiff) + ' margin) dibanding Shopee.';
         }
 
-        // Dynamic WhatsApp CTA
-        const catName = CATEGORIES[state.categoryIdx].name;
-        const statusWord = isSaving ? 'potensi penghematan' : 'tambahan biaya';
-        const waMsg = [
-          'Halo Kanabaru, saya barusan mencoba Kalkulator Biaya Kanal:',
-          '• Omzet kotor: ' + formatIdr(rev) + '/bln',
-          '• Porsi website: ' + sharePct + '% (' + formatIdr(shiftedRevenue) + ')',
-          '• Kategori: ' + catName + ' (' + (isMall ? 'Mall' : 'Non-Mall') + ')',
-          '• Rata-rata pesanan: ' + formatIdr(aov),
-          '• Program: ' + (progLabels.length ? progLabels.join(', ') : 'Tidak ada'),
-          '• Hasil estimasi: ' + statusWord + ' ' + formatIdr(absDiff) + '/bulan',
-          '',
-          'Boleh bantu bedah hitungannya untuk toko saya?'
-        ].join('\n');
-        const waUrl = 'https://wa.me/6285335862929?text=' + encodeURIComponent(waMsg);
-        $('waCta').href = waUrl;
-        $('waCtaBottom').href = waUrl;
+        const maxProfit = Math.max(Math.max(mpNet, 0), Math.max(webNet, 0), 1);
+        $('vBarMpVal').textContent = fmtSignedIdr(mpNet);
+        $('vBarWebVal').textContent = fmtSignedIdr(webNet);
+        $('vBarMpFill').style.width = (Math.max(mpNet, 0) / maxProfit) * 100 + '%';
+        $('vBarWebFill').style.width = (Math.max(webNet, 0) / maxProfit) * 100 + '%';
 
-        // Sliders & presets visual sync
+        const beEl = $('verdictBreakeven');
+        if (breakEvenOmzet === null) {
+          beEl.innerHTML = 'Dengan biaya iklan/operasional saat ini, biaya variabel website lebih tinggi daripada Shopee. Coba sesuaikan persentase iklan di menu atas.';
+        } else {
+          const roundedBE = Math.ceil(breakEvenOmzet / 100000) * 100000;
+          beEl.innerHTML = 'Titik balik: kalau nilai penjualan yang dibandingkan sudah di atas <strong class="tabular">' + fmtIdr(roundedBE) + '/bulan</strong>, punya website sendiri mulai menghasilkan profit lebih besar daripada Shopee.';
+        }
+
+        // Dynamic WA message
+        const waMsg = [
+          'Halo Kanabaru, saya barusan mencoba Kalkulator Laba Rugi Kanabaru:',
+          '• Omzet dibandingkan: ' + fmtIdr(rev) + '/bln (' + fmtNum(orders) + ' pesanan)',
+          '• HPP / modal barang: ' + hppPct + '% (' + fmtIdr(hppVal) + ')',
+          '• Kategori: ' + cat.name + ' (' + (isMall ? 'Mall' : 'Non-Mall') + ')',
+          '• Profit bersih Shopee: ' + fmtSignedIdr(mpNet) + ' (Margin ' + fmtPct(mpMargin) + ')',
+          '• Profit bersih Website: ' + fmtSignedIdr(webNet) + ' (Margin ' + fmtPct(webMargin) + ')',
+          '• Selisih profit: ' + (webWins ? '+' : '−') + fmtIdr(Math.abs(profitDiff)) + '/bulan',
+          '',
+          'Boleh bantu bedah hitungan profit untuk bisnis saya?'
+        ].join('\n');
+        $('waCta').href = 'https://wa.me/6285335862929?text=' + encodeURIComponent(waMsg);
+
         updateSliderFill(revenueSlider);
-        updateSliderFill(shareSlider);
+        updateSliderFill(hppSlider);
         syncPresetButtons('revenuePresets', state.revenue);
         syncPresetButtons('sharePresets', state.share);
       }
 
-      // Event bindings
+      // Bindings
       revenueInput.addEventListener('input', () => {
-        const val = parseIdr(revenueInput.value);
-        state.revenue = val;
-        revenueSlider.value = Math.min(2000000000, val);
+        state.revenue = parseIdr(revenueInput.value);
+        revenueSlider.value = Math.min(2000000000, state.revenue);
         calculate();
       });
       revenueInput.addEventListener('blur', () => {
-        revenueInput.value = formatNum(state.revenue);
+        revenueInput.value = fmtNum(state.revenue);
       });
       revenueSlider.addEventListener('input', () => {
         state.revenue = Number(revenueSlider.value);
-        revenueInput.value = formatNum(state.revenue);
-        calculate();
-      });
-
-      shareInput.addEventListener('input', () => {
-        const val = Math.min(100, Math.max(0, Number(shareInput.value) || 0));
-        state.share = val;
-        shareSlider.value = val;
-        calculate();
-      });
-      shareSlider.addEventListener('input', () => {
-        state.share = Number(shareSlider.value);
-        shareInput.value = state.share;
+        revenueInput.value = fmtNum(state.revenue);
         calculate();
       });
 
       document.querySelectorAll('#revenuePresets .preset-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.revenue = Number(btn.dataset.val);
-          revenueInput.value = formatNum(state.revenue);
+          revenueInput.value = fmtNum(state.revenue);
           revenueSlider.value = Math.min(2000000000, state.revenue);
           calculate();
         });
       });
 
+      hppInput.addEventListener('input', () => {
+        state.hppPct = Math.min(95, Math.max(0, Number(hppInput.value) || 0));
+        hppSlider.value = Math.min(90, state.hppPct);
+        calculate();
+      });
+      hppSlider.addEventListener('input', () => {
+        state.hppPct = Number(hppSlider.value);
+        hppInput.value = state.hppPct;
+        calculate();
+      });
+
+      document.querySelectorAll('[data-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('[data-mode]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          $('partialShareBar').classList.toggle('is-visible', state.mode === 'partial');
+          calculate();
+        });
+      });
+
+      shareInput.addEventListener('input', () => {
+        state.share = Math.min(100, Math.max(0, Number(shareInput.value) || 0));
+        calculate();
+      });
       document.querySelectorAll('#sharePresets .preset-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.share = Number(btn.dataset.val);
           shareInput.value = state.share;
-          shareSlider.value = state.share;
           calculate();
         });
       });
@@ -2561,129 +2579,95 @@
       });
       aovInput.addEventListener('blur', () => {
         if (state.aov < 1000) state.aov = 1000;
-        aovInput.value = formatNum(state.aov);
+        aovInput.value = fmtNum(state.aov);
         calculate();
       });
 
       optGratisOngkir.addEventListener('change', calculate);
       optLiveXtra.addEventListener('change', calculate);
-
-      document.querySelectorAll('input[name="promoXtra"]').forEach((radio) => {
-        radio.addEventListener('change', () => {
+      document.querySelectorAll('input[name="promoXtra"]').forEach((r) => {
+        r.addEventListener('change', () => {
           document.querySelectorAll('.promo-radio').forEach((card) => {
-            card.classList.toggle('is-selected', card.dataset.promo === radio.value && radio.checked);
+            card.classList.toggle('is-selected', card.dataset.promo === r.value && r.checked);
           });
           calculate();
         });
       });
 
-      [feeAdmin, feeOngkir, feePromo, feePromoPlus, feeLive, feeLivePromo, feeProcess, feePg, feeWebsite, feeMallPay, feeMallCap].forEach((el) => {
+      [feeAdsShopee, feeDiskonWeb, feeAdsWeb, feePacking, feePg, feeWebsite, feeAdmin, feeOngkir, feePromo, feePromoPlus, feeLive, feeLivePromo, feeProcess, feeMallPay, feeMallCap].forEach((el) => {
         el.addEventListener('input', calculate);
       });
 
-      [feeProcess, feeWebsite, feeMallCap].forEach((el) => {
+      document.querySelectorAll('#diskonWebPresets .preset-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          feeDiskonWeb.value = btn.dataset.val;
+          calculate();
+        });
+      });
+      [feePacking, feeWebsite, feeProcess, feeMallCap].forEach((el) => {
         el.addEventListener('blur', () => {
-          el.value = formatNum(parseIdr(el.value));
+          el.value = fmtNum(parseIdr(el.value));
         });
       });
 
-      // Reset button
       $('resetBtn').addEventListener('click', () => {
-        state.revenue = DEFAULTS.revenue;
-        state.share = DEFAULTS.share;
-        state.categoryIdx = DEFAULTS.categoryIdx;
-        state.storeType = DEFAULTS.storeType;
-        state.aov = DEFAULTS.aov;
+        state.revenue = 150000000;
+        state.hppPct = 50;
+        state.mode = 'full';
+        state.share = 15;
+        state.categoryIdx = 2;
+        state.storeType = 'nonMall';
+        state.aov = 150000;
 
-        revenueInput.value = formatNum(DEFAULTS.revenue);
-        revenueSlider.value = DEFAULTS.revenue;
-        shareInput.value = DEFAULTS.share;
-        shareSlider.value = DEFAULTS.share;
-        categorySelect.value = String(DEFAULTS.categoryIdx);
-        aovInput.value = formatNum(DEFAULTS.aov);
-        optGratisOngkir.checked = DEFAULTS.gratisOngkir;
-        optLiveXtra.checked = DEFAULTS.liveXtra;
+        revenueInput.value = fmtNum(state.revenue);
+        revenueSlider.value = state.revenue;
+        hppInput.value = state.hppPct;
+        hppSlider.value = state.hppPct;
+        shareInput.value = state.share;
+        categorySelect.value = '2';
+        aovInput.value = fmtNum(state.aov);
+        optGratisOngkir.checked = true;
+        optLiveXtra.checked = false;
+        feeAdsShopee.value = 0;
+        feeDiskonWeb.value = 0;
+        feeAdsWeb.value = 0;
+        feePacking.value = '0';
+        feePg.value = 2.5;
+        feeWebsite.value = '1.000.000';
+        feePromo.value = CONSTANTS.promoXtraPct;
+        feePromoPlus.value = CONSTANTS.promoPlusPct;
+        feeLive.value = CONSTANTS.livePct;
+        feeLivePromo.value = CONSTANTS.liveWithPromoPct;
+        feeProcess.value = fmtNum(CONSTANTS.processFee);
+        feeMallPay.value = CONSTANTS.mallPayPct;
+        feeMallCap.value = fmtNum(CONSTANTS.mallPayCap);
 
         document.querySelector('input[name="promoXtra"][value="xtra"]').checked = true;
-        document.querySelectorAll('.promo-radio').forEach((card) => {
-          card.classList.toggle('is-selected', card.dataset.promo === 'xtra');
-        });
+        document.querySelectorAll('.promo-radio').forEach((c) => c.classList.toggle('is-selected', c.dataset.promo === 'xtra'));
         document.querySelectorAll('[data-store-type]').forEach((b) => {
           const active = b.dataset.storeType === 'nonMall';
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-checked', String(active));
         });
-
-        feePromo.value = DEFAULTS.feePromo;
-        feePromoPlus.value = DEFAULTS.feePromoPlus;
-        feeLive.value = DEFAULTS.feeLive;
-        feeLivePromo.value = DEFAULTS.feeLivePromo;
-        feeProcess.value = formatNum(DEFAULTS.feeProcess);
-        feePg.value = DEFAULTS.feePg;
-        feeWebsite.value = formatNum(DEFAULTS.feeWebsite);
-        feeMallPay.value = DEFAULTS.feeMallPay;
-        feeMallCap.value = formatNum(DEFAULTS.feeMallCap);
+        document.querySelectorAll('[data-mode]').forEach((b) => {
+          const active = b.dataset.mode === 'full';
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-checked', String(active));
+        });
+        $('partialShareBar').classList.remove('is-visible');
 
         syncCategoryDefaults();
         calculate();
       });
 
-      // Scenario loader cards
-      document.querySelectorAll('[data-load-omzet]').forEach((card) => {
-        card.addEventListener('click', () => {
-          state.revenue = Number(card.dataset.loadOmzet);
-          state.share = 15;
-          state.categoryIdx = 2;
-          state.storeType = 'nonMall';
-          state.aov = 150000;
-          optGratisOngkir.checked = true;
-          optLiveXtra.checked = false;
-          document.querySelector('input[name="promoXtra"][value="xtra"]').checked = true;
-          document.querySelectorAll('.promo-radio').forEach((c) => {
-            c.classList.toggle('is-selected', c.dataset.promo === 'xtra');
-          });
-          document.querySelectorAll('[data-store-type]').forEach((b) => {
-            const active = b.dataset.storeType === 'nonMall';
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-checked', String(active));
-          });
-          categorySelect.value = '2';
-          revenueInput.value = formatNum(state.revenue);
-          revenueSlider.value = Math.min(2000000000, state.revenue);
-          shareInput.value = state.share;
-          shareSlider.value = state.share;
-          aovInput.value = formatNum(state.aov);
-          syncCategoryDefaults();
-          calculate();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
+      // Accordions now use native <details> — no JS toggle needed!
 
-      // Accordions
-      document.querySelectorAll('.accordion-block .accordion-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const block = trigger.closest('.accordion-block');
-          const open = block.classList.toggle('is-open');
-          trigger.setAttribute('aria-expanded', String(open));
-        });
-      });
-
-      // Breakdown toggle
-      $('breakdownToggle').addEventListener('click', function () {
-        const panel = $('breakdownPanel');
-        const isOpen = panel.classList.toggle('is-open');
-        this.setAttribute('aria-expanded', String(isOpen));
-        this.querySelector('span').textContent = isOpen ? 'Sembunyikan rincian hitungan' : 'Lihat rincian hitungan';
-      });
-
-      // Mobile menu
       $('menuToggle').addEventListener('click', function () {
         const menu = $('mobileMenu');
-        const isOpen = menu.classList.toggle('is-open');
-        this.setAttribute('aria-expanded', String(isOpen));
+        const open = menu.classList.toggle('is-open');
+        this.setAttribute('aria-expanded', String(open));
       });
 
-      // Initialize
       syncCategoryDefaults();
       calculate();
     })();
