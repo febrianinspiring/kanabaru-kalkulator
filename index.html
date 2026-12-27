@@ -1335,11 +1335,10 @@
       background: var(--bg-ice);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 26px 28px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-      gap: 28px;
-      align-items: center;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
     .verdict-kicker {
@@ -1431,6 +1430,14 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .verdict-cta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .cta-wa {
@@ -1616,7 +1623,8 @@
       .inputs-row-ads,
       .promo-radio-grid,
       .ops-fields-grid,
-      .assumption-row {
+      .assumption-row,
+      .verdict-cta-grid {
         grid-template-columns: 1fr;
       }
       .field-row-top {
@@ -2147,12 +2155,14 @@
           </div>
 
           <div class="verdict-actions">
-            <a href="#" class="cta-wa" id="waCta" target="_blank" rel="noopener noreferrer">
-              Kirim laporan ini via WhatsApp →
-            </a>
-            <a href="https://kanabaru.com/kontak/" class="btn-secondary">
-              Jadwalkan konsultasi 1 jam
-            </a>
+            <div class="verdict-cta-grid">
+              <a href="#" class="cta-wa" id="waCta" target="_blank" rel="noopener noreferrer">
+                Kirim laporan ini via WhatsApp →
+              </a>
+              <a href="https://kanabaru.com/kontak/" class="btn-secondary">
+                Jadwalkan konsultasi 1 jam
+              </a>
+            </div>
             <small>Belum termasuk ongkir, subsidi ongkir, retur, dan pajak penghasilan (PPh Pasal 22).</small>
           </div>
         </div>
