@@ -668,13 +668,14 @@
       outline: none;
     }
 
-    /* Expandable extra settings */
-    .accordion-block {
-      margin-top: 18px;
+    /* Expandable extra settings — native <details> so it NEVER fails in any browser */
+    details.accordion-block {
+      margin-top: 14px;
       border-top: 1px solid var(--border-soft);
     }
 
-    .accordion-trigger {
+    details.accordion-block > summary.accordion-trigger {
+      list-style: none;
       width: 100%;
       display: flex;
       align-items: center;
@@ -682,19 +683,24 @@
       gap: 12px;
       background: transparent;
       border: none;
-      padding: 14px 0 2px;
+      padding: 15px 0 4px;
       text-align: left;
       cursor: pointer;
+      user-select: none;
+    }
+
+    details.accordion-block > summary.accordion-trigger::-webkit-details-marker {
+      display: none;
     }
 
     .accordion-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--brand-navy);
     }
 
     .accordion-summary {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-slate);
       margin-left: auto;
     }
@@ -710,17 +716,22 @@
       transition: transform 0.2s ease;
     }
 
-    .accordion-block.is-open .accordion-icon {
+    details.accordion-block[open] > summary .accordion-icon {
       transform: rotate(45deg);
     }
 
     .accordion-panel {
-      display: none;
-      padding-top: 16px;
+      padding: 14px 0 6px;
     }
 
-    .accordion-block.is-open .accordion-panel {
-      display: block;
+    .inputs-row-ads {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+      align-items: start;
     }
 
     .advanced-grid {
@@ -1520,6 +1531,7 @@
       }
       .inputs-row-1,
       .inputs-row-2,
+      .inputs-row-ads,
       .promo-radio-grid,
       .ops-fields-grid,
       .assumption-row {
@@ -1581,7 +1593,7 @@
               <i class="diamond-dot diamond-dot--blue"></i>
               <i class="diamond-dot diamond-dot--aqua"></i>
             </span>
-            Simulasi Laba Rugi · Versi 2
+            Simulasi Laba Rugi · Versi 2.2
           </div>
           <h1>Kalau jualan di <span class="accent">Shopee vs Website sendiri</span>, lebih besar mana profitnya?</h1>
           <p class="hero-lead">
@@ -1696,9 +1708,37 @@
             </div>
           </div>
 
+          <!-- Row 3: Biaya Iklan & Packing (LANGSUNG TERLIHAT) -->
+          <div class="inputs-row-ads">
+            <div class="field-stack">
+              <label class="field-label" for="feeAdsShopee">Biaya iklan Shopee Ads</label>
+              <div class="full-number-box">
+                <input type="number" id="feeAdsShopee" class="tabular" min="0" max="50" step="0.5" value="0" />
+                <span>%</span>
+              </div>
+              <p class="field-help" style="margin-top: 2px;">Dari omzet Shopee (<strong id="adsShopeePreview" class="tabular">Rp0</strong>/bln)</p>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="feeAdsWeb">Biaya iklan Meta / Google (Web)</label>
+              <div class="full-number-box">
+                <input type="number" id="feeAdsWeb" class="tabular" min="0" max="50" step="0.5" value="0" />
+                <span>%</span>
+              </div>
+              <p class="field-help" style="margin-top: 2px;">Dari omzet website (<strong id="adsWebPreview" class="tabular">Rp0</strong>/bln)</p>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="feePacking">Biaya packing &amp; gudang</label>
+              <div class="full-number-box">
+                <span>Rp</span>
+                <input type="text" id="feePacking" class="tabular" inputmode="numeric" value="0" />
+              </div>
+              <p class="field-help" style="margin-top: 2px;">Per pesanan (sama di kedua kanal)</p>
+            </div>
+          </div>
+
           <!-- Accordion 1: Program opsional Shopee -->
-          <div class="accordion-block" id="accPrograms">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panelPrograms">
+          <details class="accordion-block" id="accPrograms">
+            <summary class="accordion-trigger">
               <span class="accordion-title" style="color: var(--text-ink);">Program opsional Shopee</span>
               <span class="accordion-summary" id="programSummary">Gratis Ongkir · Promo XTRA</span>
               <span class="accordion-icon" aria-hidden="true">
@@ -1707,7 +1747,7 @@
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                 </svg>
               </span>
-            </button>
+            </summary>
             <div class="accordion-panel" id="panelPrograms">
               <label class="option-check is-checked" id="wrapGratisOngkir">
                 <input type="checkbox" id="optGratisOngkir" checked />
@@ -1742,11 +1782,11 @@
                 </label>
               </div>
             </div>
-          </div>
+          </details>
 
           <!-- Accordion 2: Sesuaikan asumsi tarif -->
-          <div class="accordion-block" id="accAssumptions" style="margin-top: 10px;">
-            <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panelAssumptions">
+          <details class="accordion-block" id="accAssumptions" style="margin-top: 10px;">
+            <summary class="accordion-trigger">
               <span class="accordion-title">Sesuaikan asumsi tarif</span>
               <span class="accordion-summary">Opsional</span>
               <span class="accordion-icon" aria-hidden="true">
@@ -1755,35 +1795,10 @@
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                 </svg>
               </span>
-            </button>
+            </summary>
             <div class="accordion-panel" id="panelAssumptions">
               <div class="adv-box">
-                <div class="adv-box-title">Tarif Shopee, Iklan &amp; Biaya Operasional</div>
-                <div class="ops-fields-grid" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
-                  <div class="mini-field">
-                    <label for="feeAdsShopee">Iklan Shopee Ads</label>
-                    <div class="mini-input-box">
-                      <input type="number" id="feeAdsShopee" class="tabular align-right" min="0" max="50" step="0.5" value="0" />
-                      <span>%</span>
-                    </div>
-                    <small>Dari omzet Shopee</small>
-                  </div>
-                  <div class="mini-field">
-                    <label for="feeAdsWeb">Iklan Meta / Google</label>
-                    <div class="mini-input-box">
-                      <input type="number" id="feeAdsWeb" class="tabular align-right" min="0" max="50" step="0.5" value="0" />
-                      <span>%</span>
-                    </div>
-                    <small>Dari omzet website</small>
-                  </div>
-                  <div class="mini-field">
-                    <label for="feePacking">Packing &amp; gudang</label>
-                    <div class="mini-input-box">
-                      <span>Rp</span>
-                      <input type="text" id="feePacking" class="tabular" inputmode="numeric" value="0" />
-                    </div>
-                    <small>Per pesanan (kedua kanal)</small>
-                  </div>
+                <div class="ops-fields-grid">
                   <div class="mini-field">
                     <label for="feeAdmin">Biaya administrasi</label>
                     <div class="mini-input-box">
@@ -1875,7 +1890,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -2243,6 +2258,8 @@
         // Update previews & scope
         $('hppRupiahPreview').textContent = fmtIdr(hppVal);
         $('ordersPreview').textContent = fmtNum(orders);
+        $('adsShopeePreview').textContent = fmtIdr(mpAds);
+        $('adsWebPreview').textContent = fmtIdr(webAds);
         $('scopeText').innerHTML =
           state.mode === 'full'
             ? 'Menghitung <strong>100% omzet (' + fmtIdr(rev) + ' · ' + fmtNum(orders) + ' pesanan/bulan)</strong>'
@@ -2274,7 +2291,7 @@
         if (optLiveXtra.checked) mpRowsHtml += renderCostRow('Shopee Live XTRA', String(livePct).replace('.', ',') + '% (maks. Rp20 rb/produk)', mpLive);
         if (isMall) mpRowsHtml += renderCostRow('Biaya pembayaran Mall', String(mallPayPct).replace('.', ',') + '% (maks. ' + fmtIdr(mallPayCap) + '/produk)', mpMallPay);
         mpRowsHtml += renderCostRow('Biaya proses pesanan', fmtNum(orders) + ' pesanan × ' + fmtIdr(processFee), mpProcess);
-        if (mpAds > 0) mpRowsHtml += renderCostRow('Iklan Shopee Ads', String(adsShopeePct).replace('.', ',') + '% dari omzet', mpAds);
+        mpRowsHtml += renderCostRow('Iklan Shopee Ads', String(adsShopeePct).replace('.', ',') + '% dari omzet', mpAds);
         if (mpPacking > 0) mpRowsHtml += renderCostRow('Packing & gudang', fmtNum(orders) + ' pesanan × ' + fmtIdr(packingPerOrder), mpPacking);
         $('mpCostRows').innerHTML = mpRowsHtml;
 
@@ -2295,7 +2312,7 @@
         let webRowsHtml = '';
         webRowsHtml += renderCostRow('Payment gateway', String(pgPct).replace('.', ',') + '% (campuran QRIS & kartu)', webPg);
         webRowsHtml += renderCostRow('Biaya bulanan website', 'Hosting & pemeliharaan', webMonthly);
-        if (webAds > 0) webRowsHtml += renderCostRow('Iklan Meta / Google Ads', String(adsWebPct).replace('.', ',') + '% dari omzet', webAds);
+        webRowsHtml += renderCostRow('Iklan Meta / Google Ads', String(adsWebPct).replace('.', ',') + '% dari omzet', webAds);
         if (webPacking > 0) webRowsHtml += renderCostRow('Packing & gudang', fmtNum(orders) + ' pesanan × ' + fmtIdr(packingPerOrder), webPacking);
         $('webCostRows').innerHTML = webRowsHtml;
 
@@ -2512,13 +2529,7 @@
         calculate();
       });
 
-      document.querySelectorAll('.accordion-block .accordion-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', function () {
-          const block = this.closest('.accordion-block');
-          const open = block.classList.toggle('is-open');
-          this.setAttribute('aria-expanded', String(open));
-        });
-      });
+      // Accordions now use native <details> — no JS toggle needed!
 
       $('menuToggle').addEventListener('click', function () {
         const menu = $('mobileMenu');
