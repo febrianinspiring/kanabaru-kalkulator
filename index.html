@@ -2471,7 +2471,7 @@
 
         if (webWins) {
           vTitle.innerHTML =
-            'Website sendiri berpotensi menyisakan profit <span class="hl tabular">' + fmtIdr(profitDiff) + '/bulan lebih besar</span> (' + (marginDiff >= 0 ? '+' : '') + fmtPct(marginDiff) + ' margin) — setara <span class="hl tabular">' + fmtIdr(profitDiff * 12) + '/tahun</span>.';
+            'Website sendiri berpotensi menyisakan profit <span class="hl tabular">' + fmtIdr(profitDiff) + '/bulan lebih besar</span> (' + (marginDiff >= 0 ? '+' : '') + fmtPct(marginDiff) + ' margin). Setara <span class="hl tabular">' + fmtIdr(profitDiff * 12) + '/tahun</span>.';
         } else {
           vTitle.innerHTML =
             'Dengan skenario ini, profit bersih di Website <span class="hl-cost tabular">' + fmtIdr(Math.abs(profitDiff)) + '/bulan lebih rendah</span> (' + (marginDiff >= 0 ? '+' : '') + fmtPct(marginDiff) + ' margin) dibanding Shopee.';
