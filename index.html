@@ -1703,10 +1703,6 @@
           <div class="scenario-top-bar">
             <span class="card-kicker">1. Atur Skenario Toko Anda</span>
             <div class="top-bar-controls">
-              <div class="mode-switch" role="radiogroup" aria-label="Mode perbandingan">
-                <button type="button" class="is-active" data-mode="full" role="radio" aria-checked="true">100% omzet</button>
-                <button type="button" data-mode="partial" role="radio" aria-checked="false">Sebagian porsi</button>
-              </div>
               <button type="button" class="reset-btn" id="resetBtn">Kembalikan default</button>
             </div>
           </div>
@@ -1715,7 +1711,7 @@
           <div class="inputs-row-1">
             <div>
               <div class="field-row-top">
-                <label class="field-label" for="revenueInput">Omzet kotor per bulan</label>
+                <label class="field-label" for="revenueInput">Omzet kotor per bulan (Shopee)</label>
                 <div class="inline-number-box">
                   <span class="unit">Rp</span>
                   <input type="text" id="revenueInput" class="tabular" inputmode="numeric" value="150.000.000" />
@@ -1741,25 +1737,7 @@
                 </div>
               </div>
               <input type="range" id="hppSlider" class="range-slider" min="0" max="90" step="1" value="50" aria-label="Atur persentase HPP atau modal barang" />
-              <p class="field-help">Setara <strong id="hppRupiahPreview" class="tabular">Rp75.000.000</strong>/bulan dari omzet yang dibandingkan.</p>
-            </div>
-          </div>
-
-          <!-- Optional Partial Share Bar -->
-          <div class="partial-share-bar" id="partialShareBar">
-            <label class="field-label" for="shareInput">Porsi omzet yang ingin dibandingkan:</label>
-            <div class="partial-share-controls">
-              <div class="preset-row" id="sharePresets" style="margin-top: 0;">
-                <button type="button" class="preset-pill" data-val="10">10%</button>
-                <button type="button" class="preset-pill is-active" data-val="15">15%</button>
-                <button type="button" class="preset-pill" data-val="25">25%</button>
-                <button type="button" class="preset-pill" data-val="30">30%</button>
-                <button type="button" class="preset-pill" data-val="50">50%</button>
-              </div>
-              <div class="inline-number-box inline-number-box--compact">
-                <input type="number" id="shareInput" class="tabular" min="5" max="100" step="5" value="15" />
-                <span class="unit">%</span>
-              </div>
+              <p class="field-help">Setara <strong id="hppRupiahPreview" class="tabular">Rp75.000.000</strong>/bulan dari omzet Shopee.</p>
             </div>
           </div>
 
@@ -1877,6 +1855,23 @@
               <div class="channel-panel-head">
                 <span class="channel-panel-title">Pengaturan Khusus Website Sendiri</span>
                 <span class="channel-chip">Khusus Website</span>
+              </div>
+
+              <label class="option-check is-checked" id="wrapSameRevenue" style="margin-bottom: 0; background: #FFFFFF;">
+                <input type="checkbox" id="optSameRevenue" checked />
+                <div>
+                  <strong>Samakan omzet website dengan Shopee</strong>
+                  <span>Hilangkan centang jika ingin mengisi target omzet website sendiri.</span>
+                </div>
+              </label>
+
+              <div class="field-stack" id="webRevenueBox" style="display: none;">
+                <label class="field-label" for="webRevenueInput">Omzet kotor di website per bulan</label>
+                <div class="full-number-box">
+                  <span>Rp</span>
+                  <input type="text" id="webRevenueInput" class="tabular" inputmode="numeric" value="150.000.000" />
+                </div>
+                <p class="field-help" style="margin-top: 2px;">≈ <strong id="webOrdersPreview" class="tabular">1.000</strong> pesanan/bulan di website</p>
               </div>
 
               <div class="field-stack">
@@ -2241,9 +2236,9 @@
 
       const state = {
         revenue: 150000000,
+        sameRevenue: true,
+        webRevenue: 150000000,
         hppPct: 50,
-        mode: 'full',
-        share: 15,
         categoryIdx: 2,
         storeType: 'nonMall',
         aov: 150000
@@ -2252,9 +2247,12 @@
       const $ = (id) => document.getElementById(id);
       const revenueInput = $('revenueInput');
       const revenueSlider = $('revenueSlider');
+      const optSameRevenue = $('optSameRevenue');
+      const wrapSameRevenue = $('wrapSameRevenue');
+      const webRevenueBox = $('webRevenueBox');
+      const webRevenueInput = $('webRevenueInput');
       const hppInput = $('hppInput');
       const hppSlider = $('hppSlider');
-      const shareInput = $('shareInput');
       const categorySelect = $('categorySelect');
       const aovInput = $('aovInput');
 
@@ -2321,14 +2319,20 @@
       }
 
       function calculate() {
-        const activeShare = state.mode === 'full' ? 100 : Math.min(100, Math.max(0, state.share));
-        const rev = state.revenue * (activeShare / 100);
+        const mpRev = state.revenue;
+        const webRev = state.sameRevenue ? state.revenue : state.webRevenue;
         const aov = Math.max(1000, state.aov || 150000);
-        const orders = rev > 0 ? rev / aov : 0;
+        const mpOrders = mpRev > 0 ? mpRev / aov : 0;
+        const webOrders = webRev > 0 ? webRev / aov : 0;
         const hppPct = Math.min(95, Math.max(0, state.hppPct));
-        const hppVal = rev * (hppPct / 100);
-        const grossProfit = rev - hppVal;
-        const grossPct = rev > 0 ? (grossProfit / rev) * 100 : 0;
+
+        const mpHppVal = mpRev * (hppPct / 100);
+        const mpGrossProfit = mpRev - mpHppVal;
+        const mpGrossPct = mpRev > 0 ? (mpGrossProfit / mpRev) * 100 : 0;
+
+        const webHppVal = webRev * (hppPct / 100);
+        const webGrossProfit = webRev - webHppVal;
+        const webGrossPct = webRev > 0 ? (webGrossProfit / webRev) * 100 : 0;
 
         const cat = CATEGORIES[state.categoryIdx];
         const isMall = state.storeType === 'mall';
@@ -2351,51 +2355,52 @@
         const webMonthly = parseIdr(feeWebsite.value);
 
         // Shopee costs
-        const mpAdmin = rev * (adminPct / 100);
-        const mpOngkir = optGratisOngkir.checked ? rev * (ongkirPct / 100) : 0;
-        const mpPromo = promo !== 'none' ? Math.min(aov * (promoPct / 100), promoCap) * orders : 0;
-        const mpLive = optLiveXtra.checked ? Math.min(aov * (livePct / 100), CONSTANTS.liveCap) * orders : 0;
-        const mpMallPay = isMall ? Math.min(aov * (mallPayPct / 100), mallPayCap) * orders : 0;
-        const mpProcess = processFee * orders;
-        const mpAds = rev * (adsShopeePct / 100);
-        const mpPacking = packingPerOrder * orders;
+        const mpAdmin = mpRev * (adminPct / 100);
+        const mpOngkir = optGratisOngkir.checked ? mpRev * (ongkirPct / 100) : 0;
+        const mpPromo = promo !== 'none' ? Math.min(aov * (promoPct / 100), promoCap) * mpOrders : 0;
+        const mpLive = optLiveXtra.checked ? Math.min(aov * (livePct / 100), CONSTANTS.liveCap) * mpOrders : 0;
+        const mpMallPay = isMall ? Math.min(aov * (mallPayPct / 100), mallPayCap) * mpOrders : 0;
+        const mpProcess = processFee * mpOrders;
+        const mpAds = mpRev * (adsShopeePct / 100);
+        const mpPacking = packingPerOrder * mpOrders;
         const mpTotalCost = mpAdmin + mpOngkir + mpPromo + mpLive + mpMallPay + mpProcess + mpAds + mpPacking;
-        const mpNet = grossProfit - mpTotalCost;
-        const mpMargin = rev > 0 ? (mpNet / rev) * 100 : 0;
-        const mpCostPct = rev > 0 ? (mpTotalCost / rev) * 100 : 0;
+        const mpNet = mpGrossProfit - mpTotalCost;
+        const mpMargin = mpRev > 0 ? (mpNet / mpRev) * 100 : 0;
+        const mpCostPct = mpRev > 0 ? (mpTotalCost / mpRev) * 100 : 0;
 
         // Website costs (payment gateway calculated on net paid after website discount)
-        const webDiscount = rev * (diskonWebPct / 100);
-        const webNetPaid = Math.max(0, rev - webDiscount);
+        const webDiscount = webRev * (diskonWebPct / 100);
+        const webNetPaid = Math.max(0, webRev - webDiscount);
         const webPg = webNetPaid * (pgPct / 100);
-        const webAds = rev * (adsWebPct / 100);
-        const webPacking = packingPerOrder * orders;
+        const webAds = webRev * (adsWebPct / 100);
+        const webPacking = packingPerOrder * webOrders;
         const webTotalCost = webDiscount + webPg + webMonthly + webAds + webPacking;
-        const webNet = grossProfit - webTotalCost;
-        const webMargin = rev > 0 ? (webNet / rev) * 100 : 0;
-        const webCostPct = rev > 0 ? (webTotalCost / rev) * 100 : 0;
+        const webNet = webGrossProfit - webTotalCost;
+        const webMargin = webRev > 0 ? (webNet / webRev) * 100 : 0;
+        const webCostPct = webRev > 0 ? (webTotalCost / webRev) * 100 : 0;
 
         const profitDiff = webNet - mpNet;
         const marginDiff = webMargin - mpMargin;
         const webWins = profitDiff >= 0;
 
-        // Break-even omzet (so website net >= shopee net)
-        const mpVarRate = (mpAdmin + mpOngkir + mpPromo + mpLive + mpMallPay + mpProcess + mpAds + mpPacking) / (rev || 1);
-        const webVarRate = (webDiscount + webPg + webAds + webPacking) / (rev || 1);
+        // Break-even omzet (so website net >= shopee net at same revenue)
+        const mpVarRate = (mpAdmin + mpOngkir + mpPromo + mpLive + mpMallPay + mpProcess + mpAds + mpPacking) / (mpRev || 1);
+        const webVarRate = (webDiscount + webPg + webAds + webPacking) / (webRev || 1);
         const netVarSavingRate = mpVarRate - webVarRate;
-        const breakEvenOmzet = rev > 0 && netVarSavingRate > 0 ? webMonthly / netVarSavingRate : null;
+        const breakEvenOmzet = mpRev > 0 && webRev > 0 && netVarSavingRate > 0 ? webMonthly / netVarSavingRate : null;
 
         // Update previews & scope
-        $('hppRupiahPreview').textContent = fmtIdr(hppVal);
-        $('ordersPreview').textContent = fmtNum(orders);
+        $('hppRupiahPreview').textContent = fmtIdr(mpHppVal);
+        $('ordersPreview').textContent = fmtNum(mpOrders);
+        $('webOrdersPreview').textContent = fmtNum(webOrders);
         $('adsShopeePreview').textContent = fmtIdr(mpAds);
         $('diskonWebPreview').textContent = fmtIdr(webDiscount);
         $('adsWebPreview').textContent = fmtIdr(webAds);
         syncPresetButtons('diskonWebPresets', diskonWebPct);
         $('scopeText').innerHTML =
-          state.mode === 'full'
-            ? 'Menghitung <strong>100% omzet (' + fmtIdr(rev) + ' · ' + fmtNum(orders) + ' pesanan/bulan)</strong>'
-            : 'Menghitung porsi <strong>' + activeShare + '% (' + fmtIdr(rev) + ' dari ' + fmtIdr(state.revenue) + ' · ' + fmtNum(orders) + ' pesanan/bulan)</strong>';
+          state.sameRevenue
+            ? 'Menghitung omzet <strong>' + fmtIdr(mpRev) + ' (' + fmtNum(mpOrders) + ' pesanan/bulan)</strong> di kedua kanal'
+            : 'Shopee <strong>' + fmtIdr(mpRev) + '</strong> (' + fmtNum(mpOrders) + ' pesanan) vs Website <strong>' + fmtIdr(webRev) + '</strong> (' + fmtNum(webOrders) + ' pesanan)';
         $('shopeeBadge').textContent = isMall ? 'Shopee Mall' : 'Non-Mall';
 
         // Summary label in accordion 1
@@ -2408,13 +2413,15 @@
 
         $('wrapGratisOngkir').classList.toggle('is-checked', optGratisOngkir.checked);
         $('wrapLiveXtra').classList.toggle('is-checked', optLiveXtra.checked);
+        wrapSameRevenue.classList.toggle('is-checked', state.sameRevenue);
+        webRevenueBox.style.display = state.sameRevenue ? 'none' : 'flex';
 
         // Render Shopee column
-        $('mpRev').textContent = fmtIdr(rev);
+        $('mpRev').textContent = fmtIdr(mpRev);
         $('mpHppSub').textContent = hppPct + '% dari omzet';
-        $('mpHpp').textContent = '−' + fmtIdr(hppVal);
-        $('mpGross').textContent = fmtIdr(grossProfit);
-        $('mpGrossPct').textContent = fmtPct(grossPct);
+        $('mpHpp').textContent = '−' + fmtIdr(mpHppVal);
+        $('mpGross').textContent = fmtIdr(mpGrossProfit);
+        $('mpGrossPct').textContent = fmtPct(mpGrossPct);
 
         let mpRowsHtml = '';
         mpRowsHtml += renderCostRow('Biaya admin Shopee', String(adminPct).replace('.', ',') + '% (termasuk PPN)', mpAdmin);
@@ -2422,9 +2429,9 @@
         if (promo !== 'none') mpRowsHtml += renderCostRow(promo === 'xtra' ? 'Promo XTRA' : 'Promo XTRA+', String(promoPct).replace('.', ',') + '% (maks. ' + fmtIdr(promoCap) + '/produk)', mpPromo);
         if (optLiveXtra.checked) mpRowsHtml += renderCostRow('Shopee Live XTRA', String(livePct).replace('.', ',') + '% (maks. Rp20 rb/produk)', mpLive);
         if (isMall) mpRowsHtml += renderCostRow('Biaya pembayaran Mall', String(mallPayPct).replace('.', ',') + '% (maks. ' + fmtIdr(mallPayCap) + '/produk)', mpMallPay);
-        mpRowsHtml += renderCostRow('Biaya proses pesanan', fmtNum(orders) + ' pesanan × ' + fmtIdr(processFee), mpProcess);
+        mpRowsHtml += renderCostRow('Biaya proses pesanan', fmtNum(mpOrders) + ' pesanan × ' + fmtIdr(processFee), mpProcess);
         mpRowsHtml += renderCostRow('Iklan Shopee Ads', String(adsShopeePct).replace('.', ',') + '% dari omzet', mpAds);
-        if (mpPacking > 0) mpRowsHtml += renderCostRow('Packing & gudang', fmtNum(orders) + ' pesanan × ' + fmtIdr(packingPerOrder), mpPacking);
+        if (mpPacking > 0) mpRowsHtml += renderCostRow('Packing & gudang', fmtNum(mpOrders) + ' pesanan × ' + fmtIdr(packingPerOrder), mpPacking);
         $('mpCostRows').innerHTML = mpRowsHtml;
 
         $('mpTotalCostPct').textContent = fmtPct(mpCostPct);
@@ -2435,18 +2442,18 @@
         $('mpMargin').textContent = 'Margin ' + fmtPct(mpMargin);
 
         // Render Website column
-        $('webRev').textContent = fmtIdr(rev);
+        $('webRev').textContent = fmtIdr(webRev);
         $('webHppSub').textContent = hppPct + '% dari omzet';
-        $('webHpp').textContent = '−' + fmtIdr(hppVal);
-        $('webGross').textContent = fmtIdr(grossProfit);
-        $('webGrossPct').textContent = fmtPct(grossPct);
+        $('webHpp').textContent = '−' + fmtIdr(webHppVal);
+        $('webGross').textContent = fmtIdr(webGrossProfit);
+        $('webGrossPct').textContent = fmtPct(webGrossPct);
 
         let webRowsHtml = '';
         webRowsHtml += renderCostRow('Diskon / promo website', String(diskonWebPct).replace('.', ',') + '% dari omzet', webDiscount);
         webRowsHtml += renderCostRow('Payment gateway', String(pgPct).replace('.', ',') + '% (campuran QRIS & kartu)', webPg);
         webRowsHtml += renderCostRow('Biaya bulanan website', 'Hosting & pemeliharaan', webMonthly);
         webRowsHtml += renderCostRow('Iklan Meta / Google Ads', String(adsWebPct).replace('.', ',') + '% dari omzet', webAds);
-        if (webPacking > 0) webRowsHtml += renderCostRow('Packing & gudang', fmtNum(orders) + ' pesanan × ' + fmtIdr(packingPerOrder), webPacking);
+        if (webPacking > 0) webRowsHtml += renderCostRow('Packing & gudang', fmtNum(webOrders) + ' pesanan × ' + fmtIdr(packingPerOrder), webPacking);
         $('webCostRows').innerHTML = webRowsHtml;
 
         $('webTotalCostPct').textContent = fmtPct(webCostPct);
@@ -2460,14 +2467,14 @@
         const vKicker = $('verdictKicker');
         const vTitle = $('verdictTitle');
         vKicker.classList.toggle('is-cost', !webWins);
-        vKicker.textContent = webWins ? '3. Kesimpulan — Website Lebih Menguntungkan' : '3. Kesimpulan — Shopee Masih Lebih Hemat';
+        vKicker.textContent = webWins ? '3. Kesimpulan — Website Lebih Menguntungkan' : '3. Kesimpulan — Shopee Masih Lebih Menguntungkan';
 
         if (webWins) {
           vTitle.innerHTML =
-            'Website sendiri berpotensi menyisakan profit <span class="hl tabular">' + fmtIdr(profitDiff) + '/bulan lebih besar</span> (+' + fmtPct(marginDiff) + ' margin) — setara <span class="hl tabular">' + fmtIdr(profitDiff * 12) + '/tahun</span>.';
+            'Website sendiri berpotensi menyisakan profit <span class="hl tabular">' + fmtIdr(profitDiff) + '/bulan lebih besar</span> (' + (marginDiff >= 0 ? '+' : '') + fmtPct(marginDiff) + ' margin) — setara <span class="hl tabular">' + fmtIdr(profitDiff * 12) + '/tahun</span>.';
         } else {
           vTitle.innerHTML =
-            'Dengan skenario ini, profit bersih di Website <span class="hl-cost tabular">' + fmtIdr(Math.abs(profitDiff)) + '/bulan lebih rendah</span> (' + fmtPct(marginDiff) + ' margin) dibanding Shopee.';
+            'Dengan skenario ini, profit bersih di Website <span class="hl-cost tabular">' + fmtIdr(Math.abs(profitDiff)) + '/bulan lebih rendah</span> (' + (marginDiff >= 0 ? '+' : '') + fmtPct(marginDiff) + ' margin) dibanding Shopee.';
         }
 
         const maxProfit = Math.max(Math.max(mpNet, 0), Math.max(webNet, 0), 1);
@@ -2478,17 +2485,18 @@
 
         const beEl = $('verdictBreakeven');
         if (breakEvenOmzet === null) {
-          beEl.innerHTML = 'Dengan biaya iklan/operasional saat ini, biaya variabel website lebih tinggi daripada Shopee. Coba sesuaikan persentase iklan di menu atas.';
+          beEl.innerHTML = 'Dengan biaya iklan/diskon saat ini, biaya variabel website lebih tinggi daripada Shopee. Coba sesuaikan persentase iklan atau diskon di atas.';
         } else {
           const roundedBE = Math.ceil(breakEvenOmzet / 100000) * 100000;
-          beEl.innerHTML = 'Titik balik: kalau nilai penjualan yang dibandingkan sudah di atas <strong class="tabular">' + fmtIdr(roundedBE) + '/bulan</strong>, punya website sendiri mulai menghasilkan profit lebih besar daripada Shopee.';
+          beEl.innerHTML = 'Titik balik (pada omzet setara): kalau penjualan sudah di atas <strong class="tabular">' + fmtIdr(roundedBE) + '/bulan</strong>, punya website sendiri mulai menghasilkan profit lebih besar daripada Shopee.';
         }
 
         // Dynamic WA message
         const waMsg = [
           'Halo Kanabaru, saya barusan mencoba Kalkulator Laba Rugi Kanabaru:',
-          '• Omzet dibandingkan: ' + fmtIdr(rev) + '/bln (' + fmtNum(orders) + ' pesanan)',
-          '• HPP / modal barang: ' + hppPct + '% (' + fmtIdr(hppVal) + ')',
+          '• Omzet Shopee: ' + fmtIdr(mpRev) + '/bln (' + fmtNum(mpOrders) + ' pesanan)',
+          '• Omzet Website: ' + fmtIdr(webRev) + '/bln (' + fmtNum(webOrders) + ' pesanan)',
+          '• HPP / modal barang: ' + hppPct + '%',
           '• Kategori: ' + cat.name + ' (' + (isMall ? 'Mall' : 'Non-Mall') + ')',
           '• Profit bersih Shopee: ' + fmtSignedIdr(mpNet) + ' (Margin ' + fmtPct(mpMargin) + ')',
           '• Profit bersih Website: ' + fmtSignedIdr(webNet) + ' (Margin ' + fmtPct(webMargin) + ')',
@@ -2501,7 +2509,6 @@
         updateSliderFill(revenueSlider);
         updateSliderFill(hppSlider);
         syncPresetButtons('revenuePresets', state.revenue);
-        syncPresetButtons('sharePresets', state.share);
       }
 
       // Bindings
@@ -2539,29 +2546,21 @@
         calculate();
       });
 
-      document.querySelectorAll('[data-mode]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.mode = btn.dataset.mode;
-          document.querySelectorAll('[data-mode]').forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-checked', String(active));
-          });
-          $('partialShareBar').classList.toggle('is-visible', state.mode === 'partial');
-          calculate();
-        });
-      });
-
-      shareInput.addEventListener('input', () => {
-        state.share = Math.min(100, Math.max(0, Number(shareInput.value) || 0));
+      optSameRevenue.addEventListener('change', () => {
+        state.sameRevenue = optSameRevenue.checked;
+        if (!state.sameRevenue) {
+          state.webRevenue = state.revenue;
+          webRevenueInput.value = fmtNum(state.webRevenue);
+        }
         calculate();
       });
-      document.querySelectorAll('#sharePresets .preset-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.share = Number(btn.dataset.val);
-          shareInput.value = state.share;
-          calculate();
-        });
+
+      webRevenueInput.addEventListener('input', () => {
+        state.webRevenue = parseIdr(webRevenueInput.value);
+        calculate();
+      });
+      webRevenueInput.addEventListener('blur', () => {
+        webRevenueInput.value = fmtNum(state.webRevenue);
       });
 
       categorySelect.addEventListener('change', () => {
@@ -2622,18 +2621,19 @@
 
       $('resetBtn').addEventListener('click', () => {
         state.revenue = 150000000;
+        state.sameRevenue = true;
+        state.webRevenue = 150000000;
         state.hppPct = 50;
-        state.mode = 'full';
-        state.share = 15;
         state.categoryIdx = 2;
         state.storeType = 'nonMall';
         state.aov = 150000;
 
         revenueInput.value = fmtNum(state.revenue);
         revenueSlider.value = state.revenue;
+        optSameRevenue.checked = true;
+        webRevenueInput.value = fmtNum(state.webRevenue);
         hppInput.value = state.hppPct;
         hppSlider.value = state.hppPct;
-        shareInput.value = state.share;
         categorySelect.value = '2';
         aovInput.value = fmtNum(state.aov);
         optGratisOngkir.checked = true;
@@ -2659,12 +2659,6 @@
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-checked', String(active));
         });
-        document.querySelectorAll('[data-mode]').forEach((b) => {
-          const active = b.dataset.mode === 'full';
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-checked', String(active));
-        });
-        $('partialShareBar').classList.remove('is-visible');
 
         syncCategoryDefaults();
         calculate();
